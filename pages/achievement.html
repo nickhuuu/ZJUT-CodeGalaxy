@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成就中心 - 浙江工业大学编程教学平台</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 像素风格字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- 科技感字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 代码字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b19;
+            --primary-color: #00e5ff;
+            --secondary-color: #d600ff;
+            --accent-color: #00ff66;
+            --warning-color: #ff9100;
+            --error-color: #ff0051;
+            --success-color: #00ff66;
+            --dark-bg: #0b0b19;
+            --light-bg: #151528;
+            --card-bg: rgba(21, 21, 40, 0.7);
+            --border-color: rgba(0, 229, 255, 0.3);
+            --grid-color: rgba(0, 229, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 网格背景 */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -2;
+        }
+
+        /* 电路板纹理 */
+        .circuit-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M10,10 L30,10 L30,30 L50,30 L50,50 L70,50 L70,70 L90,70" stroke="%2300e5ff" stroke-width="1" fill="none" stroke-opacity="0.2"/><path d="M90,10 L70,10 L70,30 L50,30 L50,50 L30,50 L30,70 L10,70" stroke="%2300e5ff" stroke-width="1" fill="none" stroke-opacity="0.2"/></svg>');
+            background-size: 100px 100px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        /* 粒子背景 */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background: rgba(11, 11, 25, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+        }
+
+        .navbar-brand img {
+            filter: drop-shadow(0 0 5px var(--primary-color));
+        }
+
+        .nav-link {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            color: #fff !important;
+            position: relative;
+            padding: 0.5rem 1rem;
+            margin: 0 0.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover:before,
+        .nav-link.active:before {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-link.active {
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .nav-link:hover {
+            text-shadow: 0 0 10px var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            margin-right: 5px;
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+
+        /* 按钮样式 */
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover:before {
+            left: 0;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        .btn-outline-primary:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-outline-primary:hover:before {
+            left: 0;
+        }
+
+        /* 页面标题 */
+        .page-title-section {
+            padding: 100px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px var(--primary-color), 0 0 30px var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), var(--secondary-color), transparent);
+        }
+
+        .page-subtitle {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 卡片样式 */
+        .cyber-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 229, 255, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 5px var(--primary-color);
+        }
+
+        /* 用户成就概览 */
+        .achievement-overview {
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .user-level {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .level-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, 0.1);
+            border: 2px solid var(--primary-color);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .level-circle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), transparent, var(--secondary-color), transparent);
+            z-index: -1;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .level-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .level-title {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-progress {
+            margin-top: 1rem;
+        }
+
+        .progress-container {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+            position: relative;
+            width: 65%;
+            transition: width 1.5s ease;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .exp-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stats-grid {
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .radar-chart-container {
+            height: 200px;
+            position: relative;
+        }
+
+        /* 徽章收藏馆 */
+        .badge-collection {
+            padding: 60px 0;
+            background: rgba(11, 11, 25, 0.5);
+            position: relative;
+        }
+
+        .badge-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .badge-item {
+            text-align: center;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .badge-item:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .badge-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .badge-icon.common {
+            background: linear-gradient(135deg, #3a3a3a, #5a5a5a);
+            border: 2px solid #7a7a7a;
+            box-shadow: 0 0 15px rgba(122, 122, 122, 0.5);
+        }
+
+        .badge-icon.rare {
+            background: linear-gradient(135deg, #0077ff, #00ddff);
+            border: 2px solid #00eeff;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+
+        .badge-icon.epic {
+            background: linear-gradient(135deg, #aa00ff, #ff00aa);
+            border: 2px solid #ff00ff;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+
+        .badge-icon.legendary {
+            background: linear-gradient(135deg, #ffaa00, #ff5500);
+            border: 2px solid #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .badge-icon i {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .badge-item:hover .badge-icon {
+            transform: rotate(360deg);
+        }
+
+        .badge-name {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-rarity {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .badge-rarity.common {
+            background: rgba(122, 122, 122, 0.3);
+            color: #ccc;
+        }
+
+        .badge-rarity.rare {
+            background: rgba(0, 229, 255, 0.3);
+            color: var(--primary-color);
+        }
+
+        .badge-rarity.epic {
+            background: rgba(255, 0, 255, 0.3);
+            color: #ff00ff;
+        }
+
+        .badge-rarity.legendary {
+            background: rgba(255, 204, 0, 0.3);
+            color: #ffcc00;
+        }
+
+        .badge-locked {
+            position: relative;
+            filter: grayscale(100%);
+            opacity: 0.5;
+        }
+
+        .badge-locked::after {
+            content: '\f023';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .badge-progress {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* 学习成就展示 */
+        .learning-achievements {
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .chart-container {
+            height: 150px;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-completion {
+            margin-top: 2rem;
+        }
+
+        .course-category {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .certificate-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            background: rgba(21, 21, 40, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 229, 255, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .certificate-title {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-date {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .certificate-issuer {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+
+        .skill-tree {
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-category-title {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-category-title i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .skill-progress {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.5s ease;
+        }
+
+        .skill-progress-bar.html {
+            background: linear-gradient(90deg, #e44d26, #f16529);
+            width: 90%;
+        }
+
+        .skill-progress-bar.css {
+            background: linear-gradient(90deg, #264de4, #2965f1);
+            width: 85%;
+        }
+
+        .skill-progress-bar.js {
+            background: linear-gradient(90deg, #f0db4f, #ffed4a);
+            width: 75%;
+        }
+
+        .skill-progress-bar.react {
+            background: linear-gradient(90deg, #61dafb, #00d8ff);
+            width: 65%;
+        }
+
+        .skill-progress-bar.node {
+            background: linear-gradient(90deg, #68a063, #3c873a);
+            width: 60%;
+        }
+
+        .skill-progress-bar.python {
+            background: linear-gradient(90deg, #306998, #ffd43b);
+            width: 70%;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .skill-name {
+            color: #fff;
+        }
+
+        .skill-value {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* 社区贡献成就 */
+        .community-achievements {
+            padding: 60px 0;
+            background: rgba(11, 11, 25, 0.5);
+            position: relative;
+        }
+
+        .contribution-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .contribution-item {
+            text-align: center;
+            padding: 0.6rem;
+        }
+
+        .contribution-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .contribution-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .contribution-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .activity-score {
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+
+        .score-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, 0.1);
+            border: 2px solid var(--primary-color);
+            margin: 0 auto 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .score-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .score-label {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .score-description {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .quality-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .quality-badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .quality-badge i {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .quality-badge.gold {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            border: 2px solid #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .quality-badge.silver {
+            background: linear-gradient(135deg, #c0c0c0, #e0e0e0);
+            border: 2px solid #d0d0d0;
+            box-shadow: 0 0 15px rgba(192, 192, 192, 0.5);
+        }
+
+        .quality-badge.bronze {
+            background: linear-gradient(135deg, #cd7f32, #a05a2c);
+            border: 2px solid #b06a3b;
+            box-shadow: 0 0 15px rgba(176, 106, 59, 0.5);
+        }
+
+        .quality-badge:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* 挑战成就系统 */
+        .challenge-achievements {
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .challenge-card {
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .challenge-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .challenge-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .challenge-title {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .challenge-type {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .challenge-progress {
+            margin-bottom: 1rem;
+        }
+
+        .challenge-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .challenge-date {
+            color: var(--warning-color);
+        }
+
+        .challenge-reward {
+            color: var(--accent-color);
+        }
+
+        .streak-container {
+            margin-top: 2rem;
+        }
+
+        .streak-title {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .streak-days {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .streak-day {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .streak-day.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+        }
+
+        .streak-day.inactive {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .streak-day.future {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.3);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .streak-info {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .streak-current {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .streak-best {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+
+        .special-events {
+            margin-top: 2rem;
+        }
+
+        .event-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(21, 21, 40, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .event-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .event-title {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-date {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        /* 全球排行榜 */
+        .global-leaderboard {
+            padding: 60px 0;
+            background: rgba(11, 11, 25, 0.5);
+            position: relative;
+        }
+
+        .leaderboard-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .leaderboard-tab {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .leaderboard-tab:hover,
+        .leaderboard-tab.active {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .leaderboard-table th {
+            padding: 1rem;
+            color: var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .leaderboard-table td {
+            padding: 1rem;
+            color: #fff;
+            text-align: center;
+            background: rgba(21, 21, 40, 0.5);
+        }
+
+        .leaderboard-table tr {
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-table tr:hover td {
+            background: rgba(0, 229, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        .leaderboard-table tr:first-child td {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .leaderboard-table tr:nth-child(2) td {
+            background: linear-gradient(90deg, rgba(192, 192, 192, 0.2), rgba(192, 192, 192, 0.1));
+            border: 1px solid rgba(192, 192, 192, 0.3);
+        }
+
+        .leaderboard-table tr:nth-child(3) td {
+            background: linear-gradient(90deg, rgba(205, 127, 50, 0.2), rgba(205, 127, 50, 0.1));
+            border: 1px solid rgba(205, 127, 50, 0.3);
+        }
+
+        .rank {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .rank-1 {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .rank-2 {
+            color: #c0c0c0;
+            text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+        }
+
+        .rank-3 {
+            color: #cd7f32;
+            text-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            border: 2px solid var(--primary-color);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .current-user td {
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.2), rgba(0, 229, 255, 0.1)) !important;
+            border: 1px solid var(--primary-color);
+        }
+
+        .trend-up {
+            color: var(--accent-color);
+        }
+
+        .trend-down {
+            color: var(--error-color);
+        }
+
+        .trend-neutral {
+            color: var(--warning-color);
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+
+        /* 成就解锁动画 */
+        .achievement-unlock-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .achievement-unlock-content {
+            text-align: center;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .unlock-badge {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: rotate 3s linear infinite, pulse 2s ease infinite;
+        }
+
+        .unlock-badge i {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+
+        .unlock-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .unlock-description {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .unlock-reward {
+            font-size: 1rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+        }
+
+        .close-unlock {
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-unlock:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 229, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .level-circle {
+                width: 120px;
+                height: 120px;
+            }
+
+            .level-number {
+                font-size: 2.5rem;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .badge-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .badge-icon i {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+            }
+
+            .level-circle {
+                width: 100px;
+                height: 100px;
+            }
+
+            .level-number {
+                font-size: 2rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+
+            .badge-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .leaderboard-table th,
+            .leaderboard-table td {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contribution-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .leaderboard-table th:nth-child(4),
+            .leaderboard-table td:nth-child(4) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景元素 -->
+    <div class="grid-background"></div>
+    <div class="circuit-overlay"></div>
+    <div id="particles-js"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html"><i class="fas fa-home"></i> 首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./courses.html"><i class="fas fa-book"></i> 课程中心</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./interactive-demos.html"><i class="fas fa-gamepad"></i> 互动体验</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./ai-teacher.html"><i class="fas fa-robot"></i> AI助教</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./community.html"><i class="fas fa-users"></i> Cyber社区</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="./personal-center.html"><i class="fas fa-user"></i> 个人中心</a>
+                    </li> -->
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-primary me-2">登录</a>
+                    <a href="register.html" class="btn btn-primary">注册</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="page-title-section">
+        <div class="container">
+            <h1 class="page-title">成就中心</h1>
+            <p class="page-subtitle">记录你的学习历程，展示你的编程成就，激励你不断前进。每一个徽章都是你努力的见证，每一项成就都是你成长的里程碑。</p>
+        </div>
+    </section>
+
+    <!-- 用户成就概览 -->
+    <section class="achievement-overview">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="cyber-card">
+                        <div class="user-level">
+                            <div class="level-circle">
+                                <span class="level-number">18</span>
+                            </div>
+                            <h3 class="level-title">编程大师</h3>
+                            <div class="exp-progress">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 65%"></div>
+                                </div>
+                                <div class="exp-text">
+                                    <span>当前经验: 3250 XP</span>
+                                    <span>下一级: 5000 XP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="cyber-card">
+                        <h3 class="card-title">成就统计</h3>
+                        <div class="row stats-grid">
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-medal"></i>
+                                    </div>
+                                    <div class="stat-value">42</div>
+                                    <div class="stat-label">已获得成就</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">完成课程</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="stat-value">128</div>
+                                    <div class="stat-label">编程练习</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <div class="stat-value">32</div>
+                                    <div class="stat-label">连续学习天数</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="radar-chart-container mt-4">
+                            <canvas id="skillRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 成就解锁历程部分已删除 -->
+        </div>
+    </section>
+
+    <!-- 徽章收藏馆部分已删除 -->
+
+    <!-- 学习成就展示 -->
+    <section class="learning-achievements">
+        <div class="container">
+            <h2 class="page-title">学习成就</h2>
+            <div class="row">
+                <!-- 课程完成情况和学习时长统计部分已删除 -->
+            <div class="row mt-4">
+                <div class="col-lg-6">
+                    <div class="cyber-card">
+                        <h3 class="card-title">获得的证书</h3>
+                        <div class="certificate-card">
+                            <h4 class="certificate-title">Web前端开发工程师</h4>
+                            <p class="certificate-date">获得日期: 2023-06-15</p>
+                            <p class="certificate-issuer">颁发机构: 浙江工业大学计算机学院</p>
+                        </div>
+                        <div class="certificate-card">
+                            <h4 class="certificate-title">JavaScript高级程序设计</h4>
+                            <p class="certificate-date">获得日期: 2023-04-22</p>
+                            <p class="certificate-issuer">颁发机构: 浙江工业大学计算机学院</p>
+                        </div>
+                        <div class="certificate-card">
+                            <h4 class="certificate-title">响应式Web设计</h4>
+                            <p class="certificate-date">获得日期: 2023-02-10</p>
+                            <p class="certificate-issuer">颁发机构: 浙江工业大学计算机学院</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="cyber-card">
+                        <h3 class="card-title">技能树进度</h3>
+                        <div class="skill-tree">
+                            <div class="skill-category">
+                                <h4 class="skill-category-title"><i class="fab fa-html5"></i> HTML & CSS</h4>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar html"></div>
+                                </div>
+                                <div class="skill-label">
+                                    <span class="skill-name">掌握程度</span>
+                                    <span class="skill-value">90%</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4 class="skill-category-title"><i class="fab fa-css3-alt"></i> CSS</h4>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar css"></div>
+                                </div>
+                                <div class="skill-label">
+                                    <span class="skill-name">掌握程度</span>
+                                    <span class="skill-value">85%</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4 class="skill-category-title"><i class="fab fa-js"></i> JavaScript</h4>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar js"></div>
+                                </div>
+                                <div class="skill-label">
+                                    <span class="skill-name">掌握程度</span>
+                                    <span class="skill-value">75%</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4 class="skill-category-title"><i class="fab fa-react"></i> React</h4>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar react"></div>
+                                </div>
+                                <div class="skill-label">
+                                    <span class="skill-name">掌握程度</span>
+                                    <span class="skill-value">65%</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4 class="skill-category-title"><i class="fab fa-node-js"></i> Node.js</h4>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar node"></div>
+                                </div>
+                                <div class="skill-label">
+                                    <span class="skill-name">掌握程度</span>
+                                    <span class="skill-value">60%</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4 class="skill-category-title"><i class="fab fa-python"></i> Python</h4>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar python"></div>
+                                </div>
+                                <div class="skill-label">
+                                    <span class="skill-name">掌握程度</span>
+                                    <span class="skill-value">70%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社区贡献成就 -->
+    <section class="community-achievements">
+        <div class="container">
+            <h2 class="page-title">社区贡献</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cyber-card">
+                        <h3 class="card-title">贡献统计</h3>
+                        <div class="contribution-stats">
+                            <div class="contribution-item">
+                                <div class="contribution-icon">
+                                    <i class="fas fa-pen"></i>
+                                </div>
+                                <div class="contribution-value">42</div>
+                                <div class="contribution-label">发布内容</div>
+                            </div>
+                            <div class="contribution-item">
+                                <div class="contribution-icon">
+                                    <i class="fas fa-thumbs-up"></i>
+                                </div>
+                                <div class="contribution-value">128</div>
+                                <div class="contribution-label">获得点赞</div>
+                            </div>
+                            <div class="contribution-item">
+                                <div class="contribution-icon">
+                                    <i class="fas fa-bookmark"></i>
+                                </div>
+                                <div class="contribution-value">56</div>
+                                <div class="contribution-label">被收藏</div>
+                            </div>
+                            <div class="contribution-item">
+                                <div class="contribution-icon">
+                                    <i class="fas fa-comment"></i>
+                                </div>
+                                <div class="contribution-value">95</div>
+                                <div class="contribution-label">回答问题</div>
+                            </div>
+                            <div class="contribution-item">
+                                <div class="contribution-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="contribution-value">78%</div>
+                                <div class="contribution-label">采纳率</div>
+                            </div>
+                            <div class="contribution-item">
+                                <div class="contribution-icon">
+                                    <i class="fas fa-share-alt"></i>
+                                </div>
+                                <div class="contribution-value">32</div>
+                                <div class="contribution-label">分享次数</div>
+                            </div>
+                        </div>
+                        <div class="chart-container mt-4">
+                            <canvas id="contributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="cyber-card">
+                        <h3 class="card-title">社区活跃度</h3>
+                        <div class="activity-score">
+                            <div class="score-circle">
+                                <span class="score-value">A+</span>
+                            </div>
+                            <h4 class="score-label">优秀贡献者</h4>
+                            <p class="score-description">你是社区中最活跃的5%用户，持续的高质量贡献使你成为社区的重要一员。</p>
+                        </div>
+                        <div class="quality-badges">
+                            <div class="quality-badge gold" title="优质回答者">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="quality-badge silver" title="热心助人者">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <div class="quality-badge bronze" title="知识分享者">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 挑战成就系统 -->
+    <section class="challenge-achievements">
+        <div class="container">
+            <h2 class="page-title">挑战成就</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cyber-card">
+                        <h3 class="card-title">编程挑战</h3>
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <div class="challenge-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div>
+                                    <h4 class="challenge-title">算法大师挑战</h4>
+                                    <div class="challenge-type">编程竞赛</div>
+                                </div>
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 75%"></div>
+                                </div>
+                                <div class="exp-text">
+                                    <span>进度: 15/20题</span>
+                                    <span>75%</span>
+                                </div>
+                            </div>
+                            <div class="challenge-details">
+                                <span class="challenge-date">截止日期: 2023-12-31</span>
+                                <span class="challenge-reward">奖励: 500 XP + 算法大师徽章</span>
+                            </div>
+                        </div>
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <div class="challenge-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <h4 class="challenge-title">全栈项目挑战</h4>
+                                    <div class="challenge-type">项目挑战</div>
+                                </div>
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 40%"></div>
+                                </div>
+                                <div class="exp-text">
+                                    <span>进度: 2/5阶段</span>
+                                    <span>40%</span>
+                                </div>
+                            </div>
+                            <div class="challenge-details">
+                                <span class="challenge-date">截止日期: 2024-01-15</span>
+                                <span class="challenge-reward">奖励: 800 XP + 项目专家徽章</span>
+                            </div>
+                        </div>
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <div class="challenge-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="challenge-title">24小时编程马拉松</h4>
+                                    <div class="challenge-type">限时挑战</div>
+                                </div>
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 100%"></div>
+                                </div>
+                                <div class="exp-text">
+                                    <span>状态: 已完成</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                            <div class="challenge-details">
+                                <span class="challenge-date">完成日期: 2023-10-15</span>
+                                <span class="challenge-reward">奖励: 1000 XP + 编程马拉松徽章</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="cyber-card">
+                        <h3 class="card-title">连续学习记录</h3>
+                        <div class="streak-container">
+                            <h4 class="streak-title">本周学习记录</h4>
+                            <div class="streak-days">
+                                <div class="streak-day active">一</div>
+                                <div class="streak-day active">二</div>
+                                <div class="streak-day active">三</div>
+                                <div class="streak-day active">四</div>
+                                <div class="streak-day active">五</div>
+                                <div class="streak-day inactive">六</div>
+                                <div class="streak-day future">日</div>
+                            </div>
+                            <p class="streak-info">
+                                当前连续学习: <span class="streak-current">32天</span><br>
+                                历史最长记录: <span class="streak-best">45天</span>
+                            </p>
+                        </div>
+                    </div>
+                    <!-- 特殊事件成就部分已删除 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-4 footer-title">关于我们</h5>
+                    <p class="mb-4">提供优质的在线教育资源，助力每个人实现学习梦想。我们致力于打造一个全面的在线学习平台，为学习者提供专业、高效的学习体验。</p>
+                    <div class="footer-social">
+                        <a href="#" class="text-light me-3" title="微信"><i class="fab fa-weixin fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="微博"><i class="fab fa-weibo fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="QQ"><i class="fab fa-qq fa-lg"></i></a>
+                        <a href="#" class="text-light" title="抖音"><i class="fab fa-tiktok fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4 footer-title">快速链接</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./courses.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>全部课程</a></li>
+                        <li><a href="./learning-path.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习路径</a></li>
+                        <li><a href="./community.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习社区</a></li>
+                        <li><a href="./achievement.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>成就中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">帮助支持</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./help-center.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>帮助中心</a></li>
+                        <li><a href="./faq.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                        <li><a href="./contact.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>联系我们</a></li>
+                        <li><a href="./feedback.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">联系方式</h5>
+                    <ul class="list-unstyled footer-contact">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>地址：浙江省杭州市西湖区留和路288号</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2"></i>邮箱：contact@example.com</li>
+                        <li class="mb-3"><i class="fas fa-phone me-2"></i>电话：400-123-4567</li>
+                        <li><i class="far fa-clock me-2"></i>工作时间：周一至周五 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 footer-divider">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-md-0">© 2025 浙江工业大学编程教学平台. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0 footer-policy">
+                        <li class="list-inline-item"><a href="#" class="text-light">隐私政策</a></li>
+                        <li class="list-inline-item mx-3">|</li>
+                        <li class="list-inline-item"><a href="#" class="text-light">服务条款</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- 自定义脚本 -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/ai-assistant.js"></script>
+    <script>

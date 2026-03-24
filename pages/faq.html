@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 - 浙江工业大学编程教学平台</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">课程中心</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="interactive-demos.html">互动体验</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai-teacher.html">AI助教</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="community.html">Cyber社区</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="personal-center.html">个人中心</a>
+                    </li> -->
+                </ul>
+                <div class="d-flex align-items-center">
+    
+                    <a href="login.html" class="btn btn-primary">登录</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 常见问题主体 -->
+    <div class="container py-5 mt-5">
+        <div class="row">
+            <div class="col-12 mb-4">
+                <h1 class="text-center mb-4">常见问题</h1>
+                <p class="text-center text-muted mb-5">这里列出了用户最常遇到的问题和解答，如果没有找到您需要的答案，请联系我们的客服团队。</p>
+            </div>
+
+            <!-- 问题分类 -->
+            <div class="col-12">
+                <!-- 新手指南 -->
+                <section class="mb-5">
+                    <h3 class="border-bottom pb-2 mb-4">新手指南</h3>
+                    <div class="accordion" id="guideAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#guide1">
+                                    如何开始学习？
+                                </button>
+                            </h2>
+                            <div id="guide1" class="accordion-collapse collapse show" data-bs-parent="#guideAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>注册并登录您的账号</li>
+                                        <li>浏览课程分类或学习路径</li>
+                                        <li>选择感兴趣的课程</li>
+                                        <li>完成课程购买</li>
+                                        <li>开始您的学习之旅</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#guide2">
+                                    如何选择适合的课程？
+                                </button>
+                            </h2>
+                            <div id="guide2" class="accordion-collapse collapse" data-bs-parent="#guideAccordion">
+                                <div class="accordion-body">
+                                    <p>我们建议您：</p>
+                                    <ul>
+                                        <li>查看课程详细介绍和大纲</li>
+                                        <li>了解课程难度等级</li>
+                                        <li>查看其他学员的评价</li>
+                                        <li>参考推荐的学习路径</li>
+                                        <li>可以先观看课程试看视频</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 账号问题 -->
+                <section class="mb-5">
+                    <h3 class="border-bottom pb-2 mb-4">账号问题</h3>
+                    <div class="accordion" id="accountAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#account1">
+                                    如何修改个人信息？
+                                </button>
+                            </h2>
+                            <div id="account1" class="accordion-collapse collapse" data-bs-parent="#accountAccordion">
+                                <div class="accordion-body">
+                                    登录后进入个人中心，点击"编辑资料"即可修改您的个人信息，包括头像、昵称等。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#account2">
+                                    如何绑定手机号？
+                                </button>
+                            </h2>
+                            <div id="account2" class="accordion-collapse collapse" data-bs-parent="#accountAccordion">
+                                <div class="accordion-body">
+                                    在个人中心的"账号安全"页面，可以绑定或更换手机号，需要通过验证码验证。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 学习相关 -->
+                <section class="mb-5">
+                    <h3 class="border-bottom pb-2 mb-4">学习相关</h3>
+                    <div class="accordion" id="studyAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#study1">
+                                    如何记录学习进度？
+                                </button>
+                            </h2>
+                            <div id="study1" class="accordion-collapse collapse" data-bs-parent="#studyAccordion">
+                                <div class="accordion-body">
+                                    系统会自动记录您的学习进度，您可以在"我的课程"中查看每门课程的学习情况。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#study2">
+                                    如何获取课程证书？
+                                </button>
+                            </h2>
+                            <div id="study2" class="accordion-collapse collapse" data-bs-parent="#studyAccordion">
+                                <div class="accordion-body">
+                                    完成课程的所有章节并通过考核后，可以在课程页面申请获取课程证书。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 支付相关 -->
+                <section class="mb-5">
+                    <h3 class="border-bottom pb-2 mb-4">支付相关</h3>
+                    <div class="accordion" id="paymentAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#payment1">
+                                    支持哪些支付方式？
+                                </button>
+                            </h2>
+                            <div id="payment1" class="accordion-collapse collapse" data-bs-parent="#paymentAccordion">
+                                <div class="accordion-body">
+                                    目前支持：
+                                    <ul>
+                                        <li>支付宝</li>
+                                        <li>微信支付</li>
+                                        <li>银行卡支付</li>
+                                        <li>平台余额支付</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+   <!-- 页脚 -->
+   <footer class="bg-dark text-light py-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-4 footer-title">关于我们</h5>
+                <p class="mb-4">提供优质的在线教育资源，助力每个人实现学习梦想。我们致力于打造一个全面的在线学习平台，为学习者提供专业、高效的学习体验。</p>
+                <div class="footer-social">
+                    <a href="#" class="text-light me-3" title="微信"><i class="fab fa-weixin fa-lg"></i></a>
+                    <a href="#" class="text-light me-3" title="微博"><i class="fab fa-weibo fa-lg"></i></a>
+                    <a href="#" class="text-light me-3" title="QQ"><i class="fab fa-qq fa-lg"></i></a>
+                    <a href="#" class="text-light" title="抖音"><i class="fab fa-tiktok fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5 class="mb-4 footer-title">快速链接</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="./courses.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>全部课程</a></li>
+                    <li><a href="./learning-path.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习路径</a></li>
+                    <li><a href="./community.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习社区</a></li>
+                    <li><a href="./achievement.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>成就中心</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-4 footer-title">帮助支持</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="./help-center.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>帮助中心</a></li>
+                    <li><a href="./faq.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                    <li><a href="./contact.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>联系我们</a></li>
+                    <li><a href="./feedback.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>意见反馈</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-4 footer-title">联系方式</h5>
+                <ul class="list-unstyled footer-contact">
+                    <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>地址：浙江省杭州市西湖区留和路288号</li>
+                    <li class="mb-3"><i class="fas fa-envelope me-2"></i>邮箱：contact@example.com</li>
+                    <li class="mb-3"><i class="fas fa-phone me-2"></i>电话：400-123-4567</li>
+                    <li><i class="far fa-clock me-2"></i>工作时间：周一至周五 9:00-18:00</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4 footer-divider">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-md-0">© 2025 浙江工业大学编程教学平台. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <ul class="list-inline mb-0 footer-policy">
+                    <li class="list-inline-item"><a href="#" class="text-light">隐私政策</a></li>
+                    <li class="list-inline-item mx-3">|</li>
+                    <li class="list-inline-item"><a href="#" class="text-light">服务条款</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+   </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- 粒子效果 JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- 自定义JS -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/animations.js"></script>
+</body>
+</html>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义JS -->
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

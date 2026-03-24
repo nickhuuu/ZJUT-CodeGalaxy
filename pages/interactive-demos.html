@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互动案例展示 - 浙江工业大学编程教学平台</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Prism.js CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link href="../assets/css/interactive-demos.css" rel="stylesheet">
+    <!-- AI助手CSS -->
+    <link href="../assets/css/ai-assistant.css" rel="stylesheet">
+    <!-- 导航栏样式 -->
+    <link href="../assets/css/navbar.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">课程中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="interactive-demos.html">互动体验</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai-teacher.html">AI助教</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="community.html">Cyber社区</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="personal-center.html">个人中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li> -->
+                </ul>
+                <div class="d-flex align-items-center auth-buttons">
+                    <a href="login.html" class="btn btn-login">登录</a>
+                    <a href="register.html" class="btn btn-register">注册</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <div class="container py-5">
+            <div class="page-header text-center mb-5" data-aos="fade-up">
+                <h1 class="page-title">前端互动案例展示</h1>
+                <p class="page-subtitle">探索令人惊叹的前端特效和功能，查看代码实现</p>
+            </div>
+            
+            <div class="row">
+                <!-- 左侧案例列表 -->
+                <div class="col-lg-3 mb-4">
+                    <div class="demo-catalog" data-aos="fade-right">
+                        <h3 class="catalog-title">案例目录</h3>
+                        <div class="demo-categories">
+                            <div class="category">
+                                <h4 class="category-title">CSS 3D效果</h4>
+                                <ul class="demo-list">
+                                    <li class="demo-item active" data-demo="3d-card">3D翻转卡片</li>
+                                    <li class="demo-item" data-demo="3d-cube">CSS 3D立方体</li>
+                                    <li class="demo-item" data-demo="parallax">视差滚动效果</li>
+                                </ul>
+                            </div>
+                            <div class="category">
+                                <h4 class="category-title">动画效果</h4>
+                                <ul class="demo-list">
+                                    <li class="demo-item" data-demo="particle">粒子动画</li>
+                                   
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧案例展示区 -->
+                <div class="col-lg-9">
+                    <div class="demo-display" data-aos="fade-left">
+                        <div class="demo-header">
+                            <h2 id="demo-title">3D翻转卡片</h2>
+                            <div class="demo-actions">
+                                <button class="btn btn-sm btn-code active" id="btn-view-code">
+                                    <i class="fas fa-code"></i> 查看代码
+                                </button>
+                                <button class="btn btn-sm btn-preview" id="btn-view-demo">
+                                    <i class="fas fa-eye"></i> 查看效果
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-content">
+                            <!-- 代码查看区域 -->
+                            <div class="code-container active" id="code-view">
+                                <div class="code-tabs">
+                                    <div class="code-tab active" data-tab="html">HTML</div>
+                                    <div class="code-tab" data-tab="css">CSS</div>
+                                    <div class="code-tab" data-tab="js">JavaScript</div>
+                                </div>
+                                <div class="code-panels">
+                                    <pre class="code-panel active" id="html-panel"><code class="language-html">&lt;!-- 3D翻转卡片 -->
+&lt;div class="flip-card">
+  &lt;div class="flip-card-inner">
+    &lt;div class="flip-card-front">
+      &lt;h3>悬停查看卡片背面&lt;/h3>
+      &lt;p>前端3D效果演示&lt;/p>
+    &lt;/div>
+    &lt;div class="flip-card-back">
+      &lt;h3>CSS 3D变换&lt;/h3>
+      &lt;p>使用transform属性创建3D效果&lt;/p>
+    &lt;/div>
+  &lt;/div>
+&lt;/div></code></pre>
+                                    <pre class="code-panel" id="css-panel"><code class="language-css">/* 3D翻转卡片样式 */
+.flip-card {
+  width: 300px;
+  height: 200px;
+  perspective: 1000px; /* 3D效果的视角距离 */
+  margin: 0 auto;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  color: #fff;
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+  transform: rotateY(180deg);
+}</code></pre>
+                                    <pre class="code-panel" id="js-panel"><code class="language-javascript">// 此效果不需要JavaScript</code></pre>
+                                </div>
+                            </div>
+                            
+                            <!-- 效果预览区域 -->
+                            <div class="demo-preview" id="demo-preview">
+                                <div class="preview-frame">
+                                    <iframe id="preview-iframe" src="about:blank"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-description">
+                            <h3>效果说明</h3>
+                            <p id="demo-description">这是一个使用CSS 3D变换实现的翻转卡片效果。当用户悬停在卡片上时，卡片会沿Y轴旋转180度，展示卡片的背面。这种效果常用于产品展示、信息卡片等交互场景。实现这个效果主要用到了CSS的<code>transform-style: preserve-3d</code>、<code>perspective</code>和<code>transform: rotateY()</code>属性。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-4 footer-title">关于我们</h5>
+                    <p class="mb-4">提供优质的在线教育资源，助力每个人实现学习梦想。我们致力于打造一个全面的在线学习平台，为学习者提供专业、高效的学习体验。</p>
+                    <div class="footer-social">
+                        <a href="#" class="text-light me-3" title="微信"><i class="fab fa-weixin fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="微博"><i class="fab fa-weibo fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="QQ"><i class="fab fa-qq fa-lg"></i></a>
+                        <a href="#" class="text-light" title="抖音"><i class="fab fa-tiktok fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4 footer-title">快速链接</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./courses.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>全部课程</a></li>
+                        <li><a href="./learning-path.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习路径</a></li>
+                        <li><a href="./community.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习社区</a></li>
+                        <li><a href="./achievement.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>成就中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">帮助支持</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./help-center.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>帮助中心</a></li>
+                        <li><a href="./faq.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                        <li><a href="./contact.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>联系我们</a></li>
+                        <li><a href="./feedback.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">联系方式</h5>
+                    <ul class="list-unstyled footer-contact">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>地址：浙江省杭州市西湖区留和路288号</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2"></i>邮箱：contact@example.com</li>
+                        <li class="mb-3"><i class="fas fa-phone me-2"></i>电话：400-123-4567</li>
+                        <li><i class="far fa-clock me-2"></i>工作时间：周一至周五 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 footer-divider">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-md-0">© 2025 浙江工业大学编程教学平台. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0 footer-policy">
+                        <li class="list-inline-item"><a href="#" class="text-light">隐私政策</a></li>
+                        <li class="list-inline-item mx-3">|</li>
+                        <li class="list-inline-item"><a href="#" class="text-light">服务条款</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- AI助手悬浮窗 -->
+    <div id="aiAssistant" class="ai-assistant-widget">
+        <div class="ai-icon">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="ai-content">
+            <h5>AI学习助手</h5>
+            <p>有问题？我随时为您解答！</p>
+            <a href="ai-teacher.html" class="btn btn-primary btn-sm">立即咨询</a>
+        </div>
+    </div>
+    
+    <!-- JavaScript 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-html.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Three.js 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- 自定义脚本 -->
+    <script src="../assets/js/interactive-demos.js"></script>
+    <script src="../assets/js/3d-background.js"></script>
+    
+    <!-- AI助手相关JS -->
+    <script src="../assets/js/components/RobotAvatar.js"></script>
+    <script src="../assets/js/components/AIFullscreen.js"></script>
+    <script src="../assets/js/ai-assistant.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const aiFullscreen = new AIFullscreen();
+        aiFullscreen.init();
+        
+        // 点击入口显示全屏助手
+        document.getElementById('aiAssistant').addEventListener('click', () => {
+            aiFullscreen.show();
+        });
+    });
+    </script>
+    <!-- 导航栏交互脚本 -->
+    <script src="../assets/js/navbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前端三维动画课程 - 浙江工业大学编程教学平台</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/7.18.1/video-js.css" rel="stylesheet">
+    <!-- Prism.js CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="../assets/css/detail.css" rel="stylesheet">
+    <!-- AI助手CSS -->
+    <link href="../assets/css/ai-assistant.css" rel="stylesheet">
+    <!-- 导航栏样式 -->
+    <link href="../assets/css/navbar.css" rel="stylesheet">
+    
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">课程中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="interactive-demos.html">互动体验</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai-teacher.html">AI助教</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="community.html">Cyber社区</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="personal-center.html">个人中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li> -->
+                </ul>
+                <div class="d-flex align-items-center auth-buttons">
+                    <a href="login.html" class="btn btn-login">登录</a>
+                    <a href="register.html" class="btn btn-register">注册</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="course-detail-container">
+        <!-- 课程标题区域 -->
+        <section class="course-title-section">
+        <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h1 class="course-title animate__animated animate__fadeIn">前端三维动画高级课程</h1>
+                        <p class="course-subtitle animate__animated animate__fadeIn animate__delay-1s">掌握Three.js、WebGL和CSS 3D变换，成为前端可视化专家</p>
+                        
+                        <div class="course-tags animate__animated animate__fadeIn animate__delay-1s">
+                            <span class="course-tag tag-level">高级</span>
+                            <span class="course-tag tag-category">前端开发</span>
+                            <span class="course-tag tag-tech">Three.js</span>
+                            <span class="course-tag tag-tech">WebGL</span>
+                            <span class="course-tag tag-tech">CSS 3D</span>
+                        </div>
+                        
+                        <div class="course-stats animate__animated animate__fadeIn animate__delay-2s">
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i>
+                                <span>3,245 名学员</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.8 分 (342 条评价)</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                <span>42 小时课程内容</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>最近更新: 2023-12-15</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 讲师信息 -->
+                        <div class="instructor-info animate__animated animate__fadeIn animate__delay-2s">
+                            <div class="instructor-avatar">
+                                <img src="../assets/images/instructor.jpg" alt="讲师头像">
+                            </div>
+                            <div class="instructor-details">
+                                <h4>Nick Hu教授</h4>
+                                <p>资深前端开发专家，浙江工业大学计算机科学与技术学院</p>
+                                <p>10年+Web 3D开发经验，参与过多个大型三维可视化项目</p>
+                                <a href="instructor.html" class="btn btn-sm btn-outline-light mt-2">查看讲师简介</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <!-- 3D模型展示区 -->
+                        <div class="threejs-showcase" data-aos="zoom-in">
+                            <div id="threejs-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主内容和侧边栏布局 -->
+        <div class="container">
+            <div class="course-content-wrapper">
+                <!-- 主内容区 -->
+                <div class="course-main-content">
+                    <!-- 课程预览区 -->
+                    <section class="course-preview-section" data-aos="fade-up">
+                        <h2 class="section-title">课程预览</h2>
+                  
+                        
+                        <!-- 代码预览 -->
+                        <div class="code-preview">
+                            <div class="code-header">
+                                <div class="code-header-tabs">
+                                    <div class="code-tab active" data-tab="html">HTML</div>
+                                    <div class="code-tab" data-tab="css">CSS</div>
+                                    <div class="code-tab" data-tab="js">JavaScript</div>
+                                </div>
+                                <div class="code-actions">
+                                    <button class="code-action-btn" id="run-code-btn">
+                                        <i class="fas fa-play"></i> 运行代码
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="code-editor">
+                                <pre class="code-block active" id="html-code"><code class="language-html">&lt;!-- Three.js 3D立方体示例 -->
+&lt;div id="cube-container" style="width: 100%; height: 400px;">
+    &lt;!-- 3D内容将在这里渲染 -->
+&lt;/div></code></pre>
+                                <pre class="code-block" id="css-code"><code class="language-css">/* 3D容器样式 */
+#cube-container {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}</code></pre>
+                                <pre class="code-block" id="js-code"><code class="language-javascript">// Three.js 3D立方体示例
+function init3DCube() {
+    // 创建场景
+    const scene = new THREE.Scene();
+    
+    // 创建相机
+    const camera = new THREE.PerspectiveCamera(
+        75, // 视角
+        container.clientWidth / container.clientHeight, // 宽高比
+        0.1, // 近平面
+        1000 // 远平面
+    );
+    camera.position.z = 5;
+    
+    // 创建渲染器
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setClearColor(0x1a1a1a, 1);
+    container.appendChild(renderer.domElement);
+    
+    // 创建立方体
+    const geometry = new THREE.BoxGeometry(2, 2, 2);
+    const material = new THREE.MeshNormalMaterial();
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+    
+    // 动画循环
+    function animate() {
+        requestAnimationFrame(animate);
+        cube.rotation.x += 0.01;
+        cube.rotation.y += 0.01;
+        renderer.render(scene, camera);
+    }
+    
+    // 开始动画
+    animate();
+}</code></pre>
+                            </div>
+                        </div>
+                        
+                        <!-- 互动示例 -->
+                        <!-- <div class="interactive-demo" data-aos="fade-up">
+                            <h3 class="demo-title">CSS 3D 变换演示</h3>
+                            <p class="demo-description">拖动滑块改变参数，实时查看3D变换效果</p>
+                            <div class="demo-container">
+                                <div id="css3d-demo">
+                                    <div class="css3d-cube" id="css3d-cube"></div>
+                                    <div class="css3d-controls">
+                                        <div class="control-group">
+                                            <label>旋转 X: <span id="rotateX-value">0</span>度</label>
+                                            <input type="range" min="-180" max="180" value="0" id="rotateX-slider">
+                                        </div>
+                                        <div class="control-group">
+                                            <label>旋转 Y: <span id="rotateY-value">0</span>度</label>
+                                            <input type="range" min="-180" max="180" value="0" id="rotateY-slider">
+                                        </div>
+                                        <div class="control-group">
+                                            <label>旋转 Z: <span id="rotateZ-value">0</span>度</label>
+                                            <input type="range" min="-180" max="180" value="0" id="rotateZ-slider">
+                                        </div>
+                                        <div class="control-group">
+                                            <label>景深: <span id="perspective-value">500</span>px</label>
+                                            <input type="range" min="200" max="2000" value="500" id="perspective-slider">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </section>
+                    
+                    <!-- 课程详情选项卡 -->
+                    <section class="course-tabs" data-aos="fade-up">
+                        <div class="tab-headers">
+                            <div class="tab-header active" data-tab="outline">课程大纲</div>
+                            <div class="tab-header" data-tab="intro">课程介绍</div>
+                            <div class="tab-header" data-tab="path">学习路径</div>
+                        </div>
+                        
+                        <div class="tab-content active" id="outline-tab">
+                            <div class="course-chapters">
+                                <!-- 第1章 -->
+                                <div class="chapter-item active">
+                                    <div class="chapter-header">
+                                        <h4>第1章：Web三维动画基础</h4>
+                                        <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                                    </div>
+                                    <div class="chapter-lessons">
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title"><a href="video-player.html">1.1 课程介绍与学习指南</a></div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 15:20</span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title">1.2 三维图形基础概念</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 24:15</span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-file-alt"></i></span>
+                                                <div class="lesson-title">1.3 开发环境搭建</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 18:40</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 第2章 -->
+                                <div class="chapter-item">
+                                    <div class="chapter-header">
+                                        <h4>第2章：Three.js 基础</h4>
+                                        <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+                                    </div>
+                                    <div class="chapter-lessons">
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title">2.1 Three.js 介绍与安装</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 20:30</span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title">2.2 场景、相机与渲染器</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 35:45</span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-laptop-code"></i></span>
+                                                <div class="lesson-title">2.3 创建你的第一个3D场景</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 42:12</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 第3章 -->
+                                <div class="chapter-item">
+                                    <div class="chapter-header">
+                                        <h4>第3章：WebGL 着色器基础</h4>
+                                        <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+                                    </div>
+                                    <div class="chapter-lessons">
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title">3.1 WebGL 渲染管线</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 28:55</span>
+                                                <span class="lesson-lock"><i class="fas fa-lock"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title">3.2 顶点着色器与片元着色器</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 33:20</span>
+                                                <span class="lesson-lock"><i class="fas fa-lock"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-laptop-code"></i></span>
+                                                <div class="lesson-title">3.3 创建自定义着色器</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 45:10</span>
+                                                <span class="lesson-lock"><i class="fas fa-lock"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 第4章 -->
+                                <div class="chapter-item">
+                                    <div class="chapter-header">
+                                        <h4>第4章：CSS 3D 变换高级应用</h4>
+                                        <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+                                    </div>
+                                    <div class="chapter-lessons">
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title">4.1 CSS 3D 变换理论</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 22:30</span>
+                                                <span class="lesson-lock"><i class="fas fa-lock"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-laptop-code"></i></span>
+                                                <div class="lesson-title">4.2 构建3D翻转卡片</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 38:15</span>
+                                                <span class="lesson-lock"><i class="fas fa-lock"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 第5章 -->
+                                <div class="chapter-item">
+                                    <div class="chapter-header">
+                                        <h4>第5章：综合项目 - 3D产品展示</h4>
+                                        <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+                                    </div>
+                                    <div class="chapter-lessons">
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-play-circle"></i></span>
+                                                <div class="lesson-title">5.1 项目介绍与需求分析</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 15:45</span>
+                                                <span class="lesson-lock"><i class="fas fa-lock"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="lesson-item">
+                                            <div class="lesson-info">
+                                                <span class="lesson-icon"><i class="fas fa-laptop-code"></i></span>
+                                                <div class="lesson-title">5.2 3D 模型导入与优化</div>
+                                            </div>
+                                            <div class="lesson-meta">
+                                                <span class="lesson-duration"><i class="fas fa-clock"></i> 52:20</span>
+                                                <span class="lesson-lock"><i class="fas fa-lock"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="intro-tab">
+                            <div class="course-intro">
+                                <h3>课程简介</h3>
+                                <p>《前端三维动画高级课程》是一门专为前端开发者设计的高级课程，旨在帮助学员掌握现代 Web 三维技术，包括 Three.js、WebGL 和 CSS 3D 变换。通过系统学习，您将能够设计与实现引人入胜的 3D 网页效果，为您的作品增添全新的互动维度。</p>
+                                
+                                <h3>学习收获</h3>
+                                <ul>
+                                    <li>掌握 Three.js 的核心概念和实际应用</li>
+                                    <li>理解 WebGL 渲染管线和着色器编程</li>
+                                    <li>精通 CSS 3D 变换及其高级应用场景</li>
+                                    <li>学会 3D 模型的导入、优化和动画处理</li>
+                                    <li>掌握性能优化的各种技巧，确保 3D 应用流畅运行</li>
+                                    <li>完成一个真实的 3D 商品展示项目，积累实战经验</li>
+                                </ul>
+                                
+                                <h3>适合人群</h3>
+                                <p>本课程适合具有以下背景的学员：</p>
+                                <ul>
+                                    <li>具备中等前端开发经验，熟悉 HTML、CSS 和 JavaScript</li>
+                                    <li>对 3D 图形学有基础了解或浓厚兴趣</li>
+                                    <li>希望扩展前端技能，进入 Web 3D 可视化领域</li>
+                                    <li>想要为网站或应用添加引人注目的 3D 元素</li>
+                                    <li>产品设计师寻求深入了解前端 3D 技术可能性</li>
+                                </ul>
+                                
+                                <div class="course-features">
+                                    <h3>课程特色</h3>
+                                    <div class="features-grid">
+                                        <div class="feature-card">
+                                            <i class="fas fa-laptop-code"></i>
+                                            <h4>实战项目驱动</h4>
+                                            <p>所有概念通过实际项目讲解，强化学习效果</p>
+                                        </div>
+                                        <div class="feature-card">
+                                            <i class="fas fa-code"></i>
+                                            <h4>配套练习代码</h4>
+                                            <p>提供完整源代码和练习文件，方便进行实践</p>
+                                        </div>
+                                        <div class="feature-card">
+                                            <i class="fas fa-comments"></i>
+                                            <h4>讲师答疑</h4>
+                                            <p>专业讲师及时解答学习中遇到的技术问题</p>
+                                        </div>
+                                        <div class="feature-card">
+                                            <i class="fas fa-certificate"></i>
+                                            <h4>结业证书</h4>
+                                            <p>完成课程可获得浙江工业大学认证的结业证书</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="path-tab">
+                            <div class="skill-tree-container">
+                                <h3>技能图谱</h3>
+                                <div id="skill-tree" class="skill-tree"></div>
+                                
+                                <h3>学习路径</h3>
+                                <div class="learning-path">
+                                    <div class="path-timeline">
+                                        <div class="timeline-item">
+                                            <div class="timeline-marker"></div>
+                                            <div class="timeline-content">
+                                                <h4>第一阶段 (2周)</h4>
+                                                <p>Three.js 基础和环境搭建</p>
+                                                <ul>
+                                                    <li>掌握三维图形基础知识</li>
+                                                    <li>熟悉 Three.js 核心概念</li>
+                                                    <li>学习场景、相机与光源设置</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-marker"></div>
+                                            <div class="timeline-content">
+                                                <h4>第二阶段 (3周)</h4>
+                                                <p>WebGL 着色器与高级渲染</p>
+                                                <ul>
+                                                    <li>理解 WebGL 渲染管线</li>
+                                                    <li>学习编写自定义着色器</li>
+                                                    <li>掌握材质和纹理应用</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-marker"></div>
+                                            <div class="timeline-content">
+                                                <h4>第三阶段 (2周)</h4>
+                                                <p>CSS 3D 变换与动画</p>
+                                                <ul>
+                                                    <li>掌握 CSS 3D 变换原理</li>
+                                                    <li>实现 CSS 3D 动画效果</li>
+                                                    <li>性能优化与兼容性处理</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-marker"></div>
+                                            <div class="timeline-content">
+                                                <h4>第四阶段 (3周)</h4>
+                                                <p>综合项目实战</p>
+                                                <ul>
+                                                    <li>商品3D展示应用开发</li>
+                                                    <li>模型加载与交互设计</li>
+                                                    <li>项目部署与优化</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- 学员评价区 -->
+                    <section class="student-reviews" data-aos="fade-up">
+                        <h2 class="section-title">学员评价</h2>
+                        
+                        <div class="review-summary">
+                            <div class="overall-rating">
+                                <div class="rating-number">4.8</div>
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="rating-count">基于 342 条评价</div>
+                            </div>
+                            <div class="rating-breakdown">
+                                <div class="rating-bar">
+                                    <span class="rating-label">5 星</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 78%"></div>
+                                    </div>
+                                    <span class="rating-percent">78%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span class="rating-label">4 星</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 15%"></div>
+                                    </div>
+                                    <span class="rating-percent">15%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span class="rating-label">3 星</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 5%"></div>
+                                    </div>
+                                    <span class="rating-percent">5%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span class="rating-label">2 星</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 1%"></div>
+                                    </div>
+                                    <span class="rating-percent">1%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span class="rating-label">1 星</span>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 1%"></div>
+                                    </div>
+                                    <span class="rating-percent">1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="review-list">
+                            <!-- 评价1 -->
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <div class="reviewer-avatar">
+                                            <img src="../assets/images/user1.jpg" alt="用户头像">
+                                        </div>
+                                        <div class="reviewer-details">
+                                            <h5>李明</h5>
+                                            <p>前端开发工程师</p>
+                                        </div>
+                                    </div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>5.0</span>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p>课程内容非常详实，讲师讲解清晰，示例代码也很实用。我之前对Three.js一直没有很好的理解，通过这门课程系统学习后，现在已经能自信地开发3D场景了。项目实战部分非常有价值，直接应用到了我的工作项目中。</p>
+                                    <div class="review-date">2023-11-20</div>
+                                </div>
+                            </div>
+                            
+                            <!-- 评价2 -->
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <div class="reviewer-avatar">
+                                            <img src="../assets/images/user2.jpg" alt="用户头像">
+                                        </div>
+                                        <div class="reviewer-details">
+                                            <h5>张华</h5>
+                                            <p>交互设计师</p>
+                                        </div>
+                                    </div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>4.0</span>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p>作为设计师，我一直想学习如何将设计转化为动态的3D效果。这门课程帮我打开了新世界的大门，特别是CSS 3D变换部分，讲解得非常易懂。WebGL部分对于我来说有些难度，希望能增加更多的基础概念解释。总体来说非常推荐!</p>
+                                    <div class="review-date">2023-10-15</div>
+                                </div>
+                            </div>
+                            
+                            <!-- 评价3 -->
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <div class="reviewer-avatar">
+                                            <img src="../assets/images/user3.jpg" alt="用户头像">
+                                        </div>
+                                        <div class="reviewer-details">
+                                            <h5>王强</h5>
+                                            <p>高级前端开发</p>
+                                        </div>
+                                    </div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>4.5</span>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p>对于已经有一定前端基础的开发者来说，这门课是进阶3D开发的绝佳选择。我特别喜欢课程中关于性能优化的部分，很实用。课程安排循序渐进，从基础到高级，再到项目实战，学习曲线设计得很合理。唯一建议是希望能增加更多关于移动端优化的内容。</p>
+                                    <div class="review-date">2023-12-05</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- 侧边栏 - 购买区 -->
+                <div class="course-sidebar">
+                    <div class="purchase-card" data-aos="fade-left">
+                        <div class="course-price">
+                            <div class="original-price">
+                                原价: <span>¥1299</span>
+                            </div>
+                            <div class="discount-price">
+                                限时优惠: <span>¥799</span>
+                            </div>
+                            <div class="discount-label">
+                                节省 ¥500 (38% OFF)
+                            </div>
+                        </div>
+                        
+                        <div class="countdown-timer">
+                            <div class="countdown-label">
+                                <i class="fas fa-clock"></i> 限时优惠剩余时间:
+                            </div>
+                            <div class="countdown-display" id="countdown-timer">
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="countdown-days">2</div>
+                                    <div class="countdown-unit">天</div>
+                                </div>
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="countdown-hours">15</div>
+                                    <div class="countdown-unit">时</div>
+                                </div>
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="countdown-minutes">42</div>
+                                    <div class="countdown-unit">分</div>
+                                </div>
+                                <div class="countdown-item">
+                                    <div class="countdown-value" id="countdown-seconds">37</div>
+                                    <div class="countdown-unit">秒</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="purchase-buttons">
+                            <a href="checkout.html" class="btn btn-buy-now">
+                                <span>立即购买</span>
+                            </a>
+                            <a href="#" class="btn btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i> 加入购物车
+                            </a>
+                        </div>
+                        
+                        <div class="purchase-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>42小时高清视频，永久观看权限</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>58个实战案例，完整源码下载</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>课程完成后获得认证证书</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>讲师在线答疑，专属学习群</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>30天内无条件退款保证</span>
+                            </div>
+                        </div>
+                        
+                        <div class="enrollment-info">
+                            <div class="enrollment-item">
+                                <i class="fas fa-users"></i>
+                                <span>已有 3,245 人报名学习</span>
+                            </div>
+                            <div class="enrollment-item">
+                                <i class="fas fa-fire"></i>
+                                <span>近30天有 421 人购买</span>
+                            </div>
+                        </div>
+                        
+                        <div class="course-share">
+                            <span>分享课程:</span>
+                            <a href="#" class="share-icon"><i class="fab fa-weixin"></i></a>
+                            <a href="#" class="share-icon"><i class="fab fa-weibo"></i></a>
+                            <a href="#" class="share-icon"><i class="fab fa-qq"></i></a>
+                            <a href="#" class="share-icon"><i class="fas fa-link"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- 相关课程推荐 -->
+                    <div class="related-courses" data-aos="fade-up">
+                        <h3>相关课程推荐</h3>
+                        <div class="related-course-item">
+                            <div class="course-image">
+                                <img src="../assets/images/related-course1.jpg" alt="相关课程">
+                            </div>
+                            <div class="course-info">
+                                <h4>WebGL 着色器编程实战</h4>
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.7</span>
+                                </div>
+                                <div class="course-price">¥699</div>
+                            </div>
+                        </div>
+                        <div class="related-course-item">
+                            <div class="course-image">
+                                <img src="../assets/images/related-course2.jpg" alt="相关课程">
+                            </div>
+                            <div class="course-info">
+                                <h4>可视化大数据图表开发</h4>
+                                <div class="course-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0</span>
+                                </div>
+                                <div class="course-price">¥599</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+   <!-- 页脚 -->
+   <footer class="bg-dark text-light py-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-4 footer-title">关于我们</h5>
+                <p class="mb-4">提供优质的在线教育资源，助力每个人实现学习梦想。我们致力于打造一个全面的在线学习平台，为学习者提供专业、高效的学习体验。</p>
+                <div class="footer-social">
+                    <a href="#" class="text-light me-3" title="微信"><i class="fab fa-weixin fa-lg"></i></a>
+                    <a href="#" class="text-light me-3" title="微博"><i class="fab fa-weibo fa-lg"></i></a>
+                    <a href="#" class="text-light me-3" title="QQ"><i class="fab fa-qq fa-lg"></i></a>
+                    <a href="#" class="text-light" title="抖音"><i class="fab fa-tiktok fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5 class="mb-4 footer-title">快速链接</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="./pages/courses.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>全部课程</a></li>
+                    <li><a href="./pages/learning-path.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习路径</a></li>
+                    <li><a href="./pages/community.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习社区</a></li>
+                    <li><a href="./pages/achievement.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>成就中心</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-4 footer-title">帮助支持</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="./pages/help-center.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>帮助中心</a></li>
+                    <li><a href="./pages/faq.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                    <li><a href="./pages/contact.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>联系我们</a></li>
+                    <li><a href="./pages/feedback.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>意见反馈</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-4 footer-title">联系方式</h5>
+                <ul class="list-unstyled footer-contact">
+                    <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>地址：浙江省杭州市西湖区留和路288号</li>
+                    <li class="mb-3"><i class="fas fa-envelope me-2"></i>邮箱：contact@example.com</li>
+                    <li class="mb-3"><i class="fas fa-phone me-2"></i>电话：400-123-4567</li>
+                    <li><i class="far fa-clock me-2"></i>工作时间：周一至周五 9:00-18:00</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4 footer-divider">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-md-0">© 2025 浙江工业大学编程教学平台. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <ul class="list-inline mb-0 footer-policy">
+                    <li class="list-inline-item"><a href="#" class="text-light">隐私政策</a></li>
+                    <li class="list-inline-item mx-3">|</li>
+                    <li class="list-inline-item"><a href="#" class="text-light">服务条款</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+    
+    <!-- AI助手悬浮窗 -->
+    <div id="aiAssistant" class="ai-assistant-widget">
+        <div class="ai-icon">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="ai-content">
+            <h5>AI学习助手</h5>
+            <p>有问题？我随时为您解答！</p>
+            <a href="ai-teacher.html" class="btn btn-primary btn-sm">立即咨询</a>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/7.18.1/video.min.js"></script>
+    <!-- Prism.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-html.min.js"></script>
+    <!-- ECharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.2.2/echarts.min.js"></script>
+    <!-- 自定义JS -->
+    <script src="../assets/js/detail.js"></script>
+    <!-- AI助手相关JS -->
+    <script src="../assets/js/components/RobotAvatar.js"></script>
+    <script src="../assets/js/components/AIFullscreen.js"></script>
+    <script src="../assets/js/ai-assistant.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const aiFullscreen = new AIFullscreen();
+        aiFullscreen.init();
+        
+        // 点击入口显示全屏助手
+        document.getElementById('aiAssistant').addEventListener('click', () => {
+            aiFullscreen.show();
+        });
+    });
+    </script>
+    <!-- 导航栏交互脚本 -->
+    <script src="../assets/js/navbar.js"></script>
+</body>
+</html> 

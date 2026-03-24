@@ -1,0 +1,403 @@
+/* 基础样式 */
+:root {
+  --primary-color: #4facfe;
+  --secondary-color: #00f2fe;
+  --dark-color: #1a1a2e;
+  --light-color: #f5f5f5;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --card-bg: #212134;
+  --code-bg: #1e1e3f;
+}
+
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background-color: #121212;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  padding-top: 70px;
+}
+
+/* 导航栏样式 */
+.navbar {
+  background-color: rgba(15, 15, 25, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.navbar-brand img {
+  filter: brightness(0) invert(1);
+}
+
+.nav-link {
+  font-weight: 500;
+  margin-right: 12px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: all 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+  font-weight: 600;
+  color: var(--primary-color) !important;
+}
+
+/* 主内容区样式 */
+.main-container {
+  min-height: calc(100vh - 250px);
+  padding: 30px 0;
+}
+
+.page-header {
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 案例目录样式 */
+.demo-catalog {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 90px;
+}
+
+.catalog-title {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.category {
+  margin-bottom: 20px;
+}
+
+.category-title {
+  font-size: 1rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.demo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.demo-item {
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+.demo-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.demo-item.active {
+  background-color: rgba(79, 172, 254, 0.15);
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+/* 案例展示区样式 */
+.demo-display {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.demo-header {
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.demo-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.demo-actions .btn {
+  border-radius: 50px;
+  font-size: 0.85rem;
+  padding: 6px 15px;
+  margin-left: 5px;
+  transition: all 0.3s;
+}
+
+.btn-code {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-preview {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-code:hover, .btn-preview:hover,
+.btn-code.active, .btn-preview.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+/* 代码查看区域样式 */
+.demo-content {
+  position: relative;
+  min-height: 400px;
+}
+
+.code-container, .demo-preview {
+  display: none;
+  padding: 20px;
+  height: 100%;
+}
+
+.code-container.active, .demo-preview.active {
+  display: block;
+}
+
+.code-tabs {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.code-tab {
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-right: 5px;
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+}
+
+.code-tab:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.code-tab.active {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.code-panels {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.code-panel {
+  display: none;
+  margin: 0;
+  border-radius: 8px;
+}
+
+.code-panel.active {
+  display: block;
+}
+
+pre[class*="language-"] {
+  margin: 0;
+  border-radius: 8px;
+  max-height: 350px;
+}
+
+/* 预览区域样式 */
+.preview-frame {
+  width: 100%;
+  height: 350px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+  position: relative;
+}
+
+#preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* 效果说明样式 */
+.demo-description {
+  padding: 20px 25px;
+  border-top: 1px solid var(--border-color);
+}
+
+.demo-description h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.demo-description p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.demo-description code {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+
+/* 页脚样式 */
+footer {
+  background-color: #0f0f1a;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-title {
+  color: #fff;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.footer-title:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  border-radius: 10px;
+}
+
+.footer-links li, .footer-contact li {
+  margin-bottom: 10px;
+}
+
+.footer-links a, .footer-policy a {
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.footer-links a:hover, .footer-policy a:hover {
+  color: var(--primary-color) !important;
+}
+
+.footer-social a {
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.footer-social a:hover {
+  color: var(--primary-color) !important;
+  transform: translateY(-3px);
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 响应式样式 */
+@media (max-width: 991px) {
+  .demo-catalog {
+    position: static;
+    margin-bottom: 30px;
+  }
+  
+  .demo-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .demo-actions {
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-title {
+    font-size: 2rem;
+  }
+  
+  .demo-header h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* 3D翻转卡片演示样式 */
+.flip-card {
+  width: 300px;
+  height: 200px;
+  perspective: 1000px;
+  margin: 0 auto;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  color: #fff;
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+  transform: rotateY(180deg);
+} 

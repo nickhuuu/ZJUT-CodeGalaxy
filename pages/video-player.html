@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频播放中心 - 浙江工业大学编程学习平台</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/7.18.1/video-js.css" rel="stylesheet">
+    <!-- Prism.js CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <!-- Plyr 视频播放器 CSS -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.2/plyr.css">
+    <!-- 自定义CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/video-player.css" rel="stylesheet">
+    <!-- 导航栏样式 -->
+    <link href="../assets/css/navbar.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4facfe;
+            --secondary-color: #00f2fe;
+            --accent-color: #7c3aed;
+            --dark-bg: #0f1219;
+            --darker-bg: #080b10;
+            --light-text: #e9ecef;
+            --medium-text: #adb5bd;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            background-color: rgba(8, 11, 16, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">课程中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="interactive-demos.html">互动体验</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai-teacher.html">AI助教</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="community.html">Cyber社区</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link active" href="personal-center.html">个人中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li> -->
+                </ul>
+                <div class="d-flex align-items-center auth-buttons">
+                    <a href="login.html" class="btn btn-login">登录</a>
+                    <a href="register.html" class="btn btn-register">注册</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="video-player-container container-fluid">
+        <div class="row">
+            <!-- 左侧视频播放区域 -->
+            <div class="col-lg-8 video-main-column">
+                <div class="video-player-wrapper" data-aos="fade-up">
+                    <!-- 视频播放器 -->
+                    <div class="video-player-responsive">
+                        <video id="video-player" class="video-js vjs-big-play-centered" controls preload="auto" poster="../assets/images/course-thumbnails/threejs-course.jpg" data-setup='{}'>
+                            <source src="http://player.bilibili.com/player.html?isOutside=true&aid=751104322&bvid=BV1Nk4y1Q7pk&cid=1401953122&p=1" type="video/mp4">
+                            
+                        </video>
+                    </div>
+                    
+                    <!-- 视频标题和控制区 -->
+                    <div class="video-header">
+                        <h1 class="video-title">前端三维动画进阶技术 - 第3章：粒子系统</h1>
+                        <div class="video-actions">
+                            <button class="btn btn-outline-light btn-sm me-2">
+                                <i class="fas fa-thumbs-up"></i> 赞 (342)
+                            </button>
+                            <button class="btn btn-outline-light btn-sm me-2">
+                                <i class="fas fa-bookmark"></i> 收藏
+                            </button>
+                            <button class="btn btn-outline-light btn-sm">
+                                <i class="fas fa-share-alt"></i> 分享
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧课程信息和章节列表 -->
+            <div class="col-lg-4 video-sidebar-column">
+                <div class="course-info-card" data-aos="fade-left">
+                    <div class="course-info-header">
+                        <h2>课程信息</h2>
+                    </div>
+                    <div class="course-info-body">
+                        <div class="course-info-item">
+                            <i class="fas fa-user"></i>
+                            <span>讲师: Nick Hu教授</span>
+                        </div>
+                        <div class="course-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>总时长: 8小时32分钟</span>
+                        </div>
+                        <div class="course-info-item">
+                            <i class="fas fa-list-ol"></i>
+                            <span>总章节: 12章，42节</span>
+                        </div>
+                        <div class="course-info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>最后更新: 2023-12-15</span>
+                        </div>
+                        <div class="progress-wrapper">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>学习进度</span>
+                                <span>37%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 37%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 章节列表 -->
+                <div class="chapters-list-card" data-aos="fade-left" data-aos-delay="100">
+                    <div class="chapters-header">
+                        <h2>课程章节</h2>
+                        <div class="chapters-search">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" placeholder="搜索章节...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chapters-body">
+                        <div class="accordion" id="chaptersAccordion">
+                            <!-- 章节1 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="chapter1Heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#chapter1Collapse">
+                                        <span class="chapter-number">第1章</span>
+                                        <span class="chapter-title">课程介绍与环境搭建</span>
+                                        <span class="chapter-duration">45分钟</span>
+                                    </button>
+                                </h2>
+                                <div id="chapter1Collapse" class="accordion-collapse collapse" data-bs-parent="#chaptersAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="lessons-list">
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">1.1 课程概述与学习路径</span>
+                                                    <span class="lesson-duration">12:30</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">1.2 开发环境准备</span>
+                                                    <span class="lesson-duration">15:45</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">1.3 Three.js基础概念</span>
+                                                    <span class="lesson-duration">18:20</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 章节2 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="chapter2Heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#chapter2Collapse">
+                                        <span class="chapter-number">第2章</span>
+                                        <span class="chapter-title">3D场景与摄像机</span>
+                                        <span class="chapter-duration">1小时20分钟</span>
+                                    </button>
+                                </h2>
+                                <div id="chapter2Collapse" class="accordion-collapse collapse" data-bs-parent="#chaptersAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="lessons-list">
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">2.1 创建3D场景</span>
+                                                    <span class="lesson-duration">18:15</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">2.2 相机类型与参数</span>
+                                                    <span class="lesson-duration">22:40</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">2.3 光源与阴影</span>
+                                                    <span class="lesson-duration">25:10</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="far fa-circle"></i></span>
+                                                    <span class="lesson-title">2.4 高级场景控制</span>
+                                                    <span class="lesson-duration">14:35</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 章节3 (当前播放) -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="chapter3Heading">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#chapter3Collapse">
+                                        <span class="chapter-number">第3章</span>
+                                        <span class="chapter-title">粒子系统</span>
+                                        <span class="chapter-duration">1小时45分钟</span>
+                                    </button>
+                                </h2>
+                                <div id="chapter3Collapse" class="accordion-collapse collapse show" data-bs-parent="#chaptersAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="lessons-list">
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">3.1 粒子系统基础</span>
+                                                    <span class="lesson-duration">22:15</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item completed">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-check-circle"></i></span>
+                                                    <span class="lesson-title">3.2 粒子材质与纹理</span>
+                                                    <span class="lesson-duration">18:40</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item current">
+                                                <a href="#" class="lesson-link active">
+                                                    <span class="lesson-status"><i class="fas fa-play-circle"></i></span>
+                                                    <span class="lesson-title">3.3 交互式粒子效果</span>
+                                                    <span class="lesson-duration">24:10</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="far fa-circle"></i></span>
+                                                    <span class="lesson-title">3.4 粒子动画与过渡</span>
+                                                    <span class="lesson-duration">20:35</span>
+                                                </a>
+                                            </li>
+                                            <!-- <li class="lesson-item">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="far fa-circle"></i></span>
+                                                    <span class="lesson-title">3.5 性能优化技巧</span>
+                                                    <span class="lesson-duration">19:30</span>
+                                                </a>
+                                            </li> -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 章节4 -->
+                            <!-- <div class="accordion-item">
+                                <h2 class="accordion-header" id="chapter4Heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#chapter4Collapse">
+                                        <span class="chapter-number">第4章</span>
+                                        <span class="chapter-title">高级材质与着色器</span>
+                                        <span class="chapter-duration">2小时10分钟</span>
+                                    </button>
+                                </h2>
+                                <div id="chapter4Collapse" class="accordion-collapse collapse" data-bs-parent="#chaptersAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="lessons-list">
+                                            <li class="lesson-item">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="far fa-circle"></i></span>
+                                                    <span class="lesson-title">4.1 着色器入门</span>
+                                                    <span class="lesson-duration">28:15</span>
+                                                </a>
+                                            </li>
+                                            <li class="lesson-item locked">
+                                                <a href="#" class="lesson-link">
+                                                    <span class="lesson-status"><i class="fas fa-lock"></i></span>
+                                                    <span class="lesson-title">4.2 自定义着色器编写</span>
+                                                    <span class="lesson-duration">32:40</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 笔记和内容区域 -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="content-tabs" data-aos="fade-up">
+                    <ul class="nav nav-tabs" id="contentTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="course-info-tab" data-bs-toggle="tab" data-bs-target="#course-info" type="button" role="tab">课程介绍</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes" type="button" role="tab">笔记</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="resources-tab" data-bs-toggle="tab" data-bs-target="#resources" type="button" role="tab">课程资料</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="discussion-tab" data-bs-toggle="tab" data-bs-target="#discussion" type="button" role="tab">讨论</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="contentTabsContent">
+                        <!-- 课程介绍标签页 -->
+                        <div class="tab-pane fade show active" id="course-info" role="tabpanel">
+                            <div class="course-info-content">
+                                <h3>课程简介</h3>
+                                <p>本课程深入探讨了前端三维动画开发中的高级技术，特别是基于Three.js和WebGL的粒子系统实现。通过学习本课程，你将掌握如何创建复杂的粒子效果，实现各种交互式的3D视觉体验。</p>
+                                
+                                <h4>学习目标</h4>
+                                <ul>
+                                    <li>理解和应用Three.js中的粒子系统</li>
+                                    <li>掌握粒子动画的性能优化技巧</li>
+                                    <li>创建交互式粒子效果和过渡动画</li>
+                                    <li>结合物理引擎实现真实的粒子行为</li>
+                                    <li>开发完整的前端3D特效项目</li>
+                                </ul>
+                                
+                                <h4>适合人群</h4>
+                                <p>本课程适合具有基础JavaScript和基本Three.js知识的前端开发人员。如果你已经熟悉基本的3D概念，想要进一步提升自己的前端视觉效果开发能力，这门课程将是一个很好的选择。</p>
+                                
+                                <h4>技术要求</h4>
+                                <ul>
+                                    <li>熟悉JavaScript ES6+语法</li>
+                                    <li>了解基本的Three.js概念</li>
+                                    <li>具备HTML5和CSS3基础知识</li>
+                                    <li>了解基本的3D数学概念（向量、矩阵等）</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- 笔记标签页 -->
+                        <div class="tab-pane fade" id="notes" role="tabpanel">
+                            <div class="notes-content">
+                                <div class="notes-toolbar">
+                                    <div class="toolbar-left">
+                                        <button class="btn btn-sm btn-outline-primary me-2" id="saveNotesBtn">
+                                            <i class="fas fa-save"></i> 保存
+                                        </button>
+                                        <div class="dropdown d-inline-block">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle me-2" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-file-export"></i> 导出
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="exportDropdown">
+                                                <li><a class="dropdown-item" href="#" id="exportAsPDF"><i class="far fa-file-pdf me-2"></i>导出为PDF</a></li>
+                                                <li><a class="dropdown-item" href="#" id="exportAsImage"><i class="far fa-file-image me-2"></i>导出为图片</a></li>
+                                            </ul>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary me-2">
+                                            <i class="fas fa-share"></i> 分享
+                                        </button>
+                                    </div>
+                                    <div class="toolbar-right">
+                                        <button class="btn btn-sm btn-outline-primary mode-toggle active" data-mode="text">
+                                            <i class="fas fa-font"></i> 文本模式
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary mode-toggle" data-mode="draw">
+                                            <i class="fas fa-paint-brush"></i> 绘图模式
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- 文本笔记编辑器 -->
+                                <div class="notes-editor mode-content active" id="text-editor">
+                                    <div class="editor-toolbar">
+                                        <button class="toolbar-btn" title="粗体"><i class="fas fa-bold"></i></button>
+                                        <button class="toolbar-btn" title="斜体"><i class="fas fa-italic"></i></button>
+                                        <button class="toolbar-btn" title="下划线"><i class="fas fa-underline"></i></button>
+                                        <button class="toolbar-btn" title="删除线"><i class="fas fa-strikethrough"></i></button>
+                                        <span class="toolbar-separator"></span>
+                                        <button class="toolbar-btn" title="标题"><i class="fas fa-heading"></i></button>
+                                        <button class="toolbar-btn" title="引用"><i class="fas fa-quote-right"></i></button>
+                                        <button class="toolbar-btn" title="代码"><i class="fas fa-code"></i></button>
+                                        <span class="toolbar-separator"></span>
+                                        <button class="toolbar-btn" title="有序列表"><i class="fas fa-list-ol"></i></button>
+                                        <button class="toolbar-btn" title="无序列表"><i class="fas fa-list-ul"></i></button>
+                                        <span class="toolbar-separator"></span>
+                                        <button class="toolbar-btn" title="插入链接"><i class="fas fa-link"></i></button>
+                                        <button class="toolbar-btn" title="插入图片"><i class="fas fa-image"></i></button>
+                                        <span class="toolbar-separator"></span>
+                                        <button class="toolbar-btn" title="撤销"><i class="fas fa-undo"></i></button>
+                                        <button class="toolbar-btn" title="重做"><i class="fas fa-redo"></i></button>
+                                    </div>
+                                    <div class="editor-content" contenteditable="true">
+                                        <h3>粒子系统笔记</h3>
+                                        <p><strong>第3.3节：交互式粒子效果</strong></p>
+                                        <ul>
+                                            <li>粒子交互主要通过Raycaster实现</li>
+                                            <li>性能优化关键点：
+                                                <ul>
+                                                    <li>使用InstancedBufferGeometry减少draw calls</li>
+                                                    <li>粒子数量控制在10万以内保持60FPS</li>
+                                                    <li>使用GPGPU可以提高大规模粒子系统性能</li>
+                                                </ul>
+                                            </li>
+                                            <li>碰撞检测使用简化模型而非精确计算</li>
+                                        </ul>
+                                        <p>重要代码片段：</p>
+                                        <pre><code>// 创建交互式粒子系统
+function createInteractiveParticles() {
+  const particleCount = 5000;
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+  
+  // 初始化粒子位置和颜色
+  for (let i = 0; i < particleCount; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 100;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 100;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 100;
+    
+    colors[i * 3] = Math.random();
+    colors[i * 3 + 1] = Math.random();
+    colors[i * 3 + 2] = Math.random();
+  }
+  
+  // ... 更多代码 ...
+}</code></pre>
+                                    </div>
+                                    <div class="timestamp-notes">
+                                        <div class="timestamp-note" data-time="125">
+                                            <div class="timestamp-header">
+                                                <span class="timestamp">02:05</span>
+                                                <span class="timestamp-title">粒子系统初始化</span>
+                                            </div>
+                                            <div class="timestamp-content">
+                                                粒子系统初始化需要设置几何体、材质和渲染模式
+                                            </div>
+                                        </div>
+                                        <div class="timestamp-note" data-time="350">
+                                            <div class="timestamp-header">
+                                                <span class="timestamp">05:50</span>
+                                                <span class="timestamp-title">交互实现技巧</span>
+                                            </div>
+                                            <div class="timestamp-content">
+                                                使用鼠标位置和Raycaster实现粒子跟随效果
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 绘图笔记编辑器 -->
+                                <div class="notes-editor mode-content" id="draw-editor">
+                                    <div class="draw-toolbar">
+                                        <div class="tool-group">
+                                            <button class="draw-tool active" data-tool="pen"><i class="fas fa-pen"></i></button>
+                                            <button class="draw-tool" data-tool="line"><i class="fas fa-slash"></i></button>
+                                            <button class="draw-tool" data-tool="rect"><i class="far fa-square"></i></button>
+                                            <button class="draw-tool" data-tool="circle"><i class="far fa-circle"></i></button>
+                                            <button class="draw-tool" data-tool="eraser"><i class="fas fa-eraser"></i></button>
+                                        </div>
+                                        <div class="tool-group">
+                                            <input type="color" id="draw-color" value="#4facfe">
+                                            <select id="line-width">
+                                                <option value="1">1px</option>
+                                                <option value="3" selected>3px</option>
+                                                <option value="5">5px</option>
+                                                <option value="8">8px</option>
+                                            </select>
+                                        </div>
+                                        <div class="tool-group">
+                                            <button class="draw-action" data-action="undo"><i class="fas fa-undo"></i></button>
+                                            <button class="draw-action" data-action="redo"><i class="fas fa-redo"></i></button>
+                                            <button class="draw-action" data-action="clear"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="draw-container">
+                                        <canvas id="drawing-canvas"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 课程资料标签页 -->
+                        <div class="tab-pane fade" id="resources" role="tabpanel">
+                            <div class="resources-content">
+                                <div class="resources-header">
+                                    <h3>课程资料</h3>
+                                    <p>所有课程资料均可下载，部分高级资料需要完成相应章节学习后解锁</p>
+                                </div>
+                                
+                                <div class="resources-list">
+                                    <div class="resource-category">
+                                        <div class="resource-category-header">
+                                            <h4>课程文档</h4>
+                                        </div>
+                                        <div class="resource-items">
+                                            <div class="resource-item">
+                                                <div class="resource-icon">
+                                                    <i class="far fa-file-pdf"></i>
+                                                </div>
+                                                <div class="resource-info">
+                                                    <h5>课程大纲与学习指南</h5>
+                                                    <p>全面概述课程内容和学习路径</p>
+                                                    <span class="resource-meta">PDF, 2.3MB</span>
+                                                </div>
+                                                <div class="resource-actions">
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-download"></i> 下载
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="resource-item">
+                                                <div class="resource-icon">
+                                                    <i class="far fa-file-pdf"></i>
+                                                </div>
+                                                <div class="resource-info">
+                                                    <h5>Three.js基础知识手册</h5>
+                                                    <p>Three.js核心概念和API文档</p>
+                                                    <span class="resource-meta">PDF, 4.7MB</span>
+                                                </div>
+                                                <div class="resource-actions">
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-download"></i> 下载
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="resource-category">
+                                        <div class="resource-category-header">
+                                            <h4>代码示例</h4>
+                                        </div>
+                                        <div class="resource-items">
+                                            <div class="resource-item">
+                                                <div class="resource-icon">
+                                                    <i class="far fa-file-code"></i>
+                                                </div>
+                                                <div class="resource-info">
+                                                    <h5>第3章：粒子系统代码</h5>
+                                                    <p>包含所有粒子系统实现的完整代码和注释</p>
+                                                    <span class="resource-meta">ZIP, 1.8MB</span>
+                                                </div>
+                                                <div class="resource-actions">
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-download"></i> 下载
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="resource-item">
+                                                <div class="resource-icon">
+                                                    <i class="far fa-file-code"></i>
+                                                </div>
+                                                <div class="resource-info">
+                                                    <h5>粒子效果在线演示</h5>
+                                                    <p>交互式粒子系统示例的在线演示版本</p>
+                                                    <span class="resource-meta">HTML/JS</span>
+                                                </div>
+                                                <div class="resource-actions">
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-external-link-alt"></i> 查看
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="resource-category">
+                                        <div class="resource-category-header">
+                                            <h4>补充材料</h4>
+                                        </div>
+                                        <div class="resource-items">
+                                            <div class="resource-item">
+                                                <div class="resource-icon">
+                                                    <i class="far fa-file-powerpoint"></i>
+                                                </div>
+                                                <div class="resource-info">
+                                                    <h5>3D图形学原理</h5>
+                                                    <p>关于3D图形学基础知识的详细讲解</p>
+                                                    <span class="resource-meta">PPT, 12.5MB</span>
+                                                </div>
+                                                <div class="resource-actions">
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-download"></i> 下载
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="resource-item locked">
+                                                <div class="resource-icon">
+                                                    <i class="far fa-file-archive"></i>
+                                                </div>
+                                                <div class="resource-info">
+                                                    <h5>高级着色器示例集</h5>
+                                                    <p>完成第4章后解锁，包含高级GLSL着色器示例</p>
+                                                    <span class="resource-meta">ZIP, 8.3MB</span>
+                                                </div>
+                                                <div class="resource-actions">
+                                                    <button class="btn btn-sm btn-outline-secondary" disabled>
+                                                        <i class="fas fa-lock"></i> 待解锁
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 讨论标签页 -->
+                        <div class="tab-pane fade" id="discussion" role="tabpanel">
+                            <div class="discussion-content">
+                                <div class="discussion-header">
+                                    <h3>课程讨论</h3>
+                                    <button class="btn btn-primary" id="addQuestionBtn">
+                                        <i class="fas fa-plus"></i> 提问
+                                    </button>
+                                </div>
+                                
+                                <div class="discussion-filters">
+                                    <div class="filter-group">
+                                        <button class="filter-btn active" data-filter="all">所有</button>
+                                        <button class="filter-btn" data-filter="questions">问题</button>
+                                        <button class="filter-btn" data-filter="notes">笔记</button>
+                                    </div>
+                                    <div class="filter-sort">
+                                        <select class="form-select form-select-sm">
+                                            <option value="recent">最新</option>
+                                            <option value="popular">热门</option>
+                                            <option value="unanswered">未回答</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="discussion-list">
+                                    <!-- 提问表单 (默认隐藏) -->
+                                    <div class="question-form" style="display: none;">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h5 class="card-title">提出问题</h5>
+                                                <form id="newQuestionForm">
+                                                    <div class="mb-3">
+                                                        <label for="questionTitle" class="form-label">问题标题</label>
+                                                        <input type="text" class="form-control" id="questionTitle" placeholder="简洁明了的问题标题">
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label for="questionContent" class="form-label">问题详情</label>
+                                                        <textarea class="form-control" id="questionContent" rows="4" placeholder="详细描述你的问题..."></textarea>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label for="questionTimestamp" class="form-label">视频时间点 (可选)</label>
+                                                        <input type="text" class="form-control" id="questionTimestamp" placeholder="例如: 05:30">
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label for="questionTags" class="form-label">标签 (可选)</label>
+                                                        <input type="text" class="form-control" id="questionTags" placeholder="用逗号分隔，例如: 粒子系统, 性能优化">
+                                                    </div>
+                                                    <div class="text-end">
+                                                        <button type="button" class="btn btn-outline-secondary me-2" id="cancelQuestionBtn">取消</button>
+                                                        <button type="submit" class="btn btn-primary">发布问题</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 讨论项目 -->
+                                    <div class="discussion-item">
+                                        <div class="discussion-votes">
+                                            <button class="vote-btn up"><i class="fas fa-caret-up"></i></button>
+                                            <span class="vote-count">24</span>
+                                            <button class="vote-btn down"><i class="fas fa-caret-down"></i></button>
+                                        </div>
+                                        <div class="discussion-main">
+                                            <div class="discussion-header">
+                                                <h4 class="discussion-title">如何优化大规模粒子系统的性能？</h4>
+                                                <div class="discussion-meta">
+                                                    <span class="discussion-time">3天前</span>
+                                                    <span class="discussion-author">张三</span>
+                                                    <span class="discussion-timestamp" data-time="780">
+                                                        <i class="fas fa-clock"></i> 13:00
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="discussion-content">
+                                                <p>我尝试创建一个包含50万粒子的系统，但帧率下降到15FPS。讲师提到可以使用GPGPU，但我不确定如何实现。有没有更好的方法来处理这个数量级的粒子？</p>
+                                            </div>
+                                            <div class="discussion-tags">
+                                                <span class="discussion-tag">性能优化</span>
+                                                <span class="discussion-tag">粒子系统</span>
+                                                <span class="discussion-tag">GPGPU</span>
+                                            </div>
+                                            <div class="discussion-actions">
+                                                <button class="btn btn-sm btn-link">
+                                                    <i class="fas fa-reply"></i> 回复 (3)
+                                                </button>
+                                                <button class="btn btn-sm btn-link">
+                                                    <i class="fas fa-bookmark"></i> 收藏
+                                                </button>
+                                                <button class="btn btn-sm btn-link">
+                                                    <i class="fas fa-share"></i> 分享
+                                                </button>
+                                            </div>
+                                            
+                                            <!-- 回复区域 -->
+                                            <div class="discussion-replies">
+                                                <div class="reply-item">
+                                                    <div class="reply-avatar">
+                                                        <img src="../assets/images/avatar1.jpg" alt="用户头像">
+                                                    </div>
+                                                    <div class="reply-content">
+                                                        <div class="reply-header">
+                                                            <span class="reply-author">李四</span>
+                                                            <span class="reply-time">2天前</span>
+                                                        </div>
+                                                        <p>你可以尝试使用InstancedBufferGeometry，它可以大幅减少draw calls。此外，可以考虑使用分级渲染(LOD)，根据距离减少远处粒子的数量。</p>
+                                                        <div class="reply-actions">
+                                                            <button class="btn btn-sm btn-link">
+                                                                <i class="fas fa-thumbs-up"></i> 12
+                                                            </button>
+                                                            <button class="btn btn-sm btn-link">
+                                                                <i class="fas fa-reply"></i> 回复
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="reply-item instructor-reply">
+                                                    <div class="reply-avatar">
+                                                        <img src="../assets/images/instructor.jpg" alt="讲师头像">
+                                                        <span class="instructor-badge">讲师</span>
+                                                    </div>
+                                                    <div class="reply-content">
+                                                        <div class="reply-header">
+                                                            <span class="reply-author">Nick Hu教授</span>
+                                                            <span class="reply-time">1天前</span>
+                                                        </div>
+                                                        <p>在第4章中我们会详细讲解GPGPU的实现。简而言之，你需要使用WebGL2的transform feedback或者WebGPU（如果可用）。另外，可以参考我上传的补充资料中的"高级性能优化"一节。</p>
+                                                        <div class="reply-actions">
+                                                            <button class="btn btn-sm btn-link">
+                                                                <i class="fas fa-thumbs-up"></i> 26
+                                                            </button>
+                                                            <button class="btn btn-sm btn-link">
+                                                                <i class="fas fa-reply"></i> 回复
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="discussion-item">
+                                        <div class="discussion-votes">
+                                            <button class="vote-btn up"><i class="fas fa-caret-up"></i></button>
+                                            <span class="vote-count">8</span>
+                                            <button class="vote-btn down"><i class="fas fa-caret-down"></i></button>
+                                        </div>
+                                        <div class="discussion-main">
+                                            <div class="discussion-header">
+                                                <h4 class="discussion-title">分享：实现光晕效果的粒子系统</h4>
+                                                <div class="discussion-meta">
+                                                    <span class="discussion-time">1周前</span>
+                                                    <span class="discussion-author">王五</span>
+                                                </div>
+                                            </div>
+                                            <div class="discussion-content">
+                                                <p>根据课程内容，我实现了一个带光晕效果的粒子系统，效果非常好！分享一下关键代码片段：</p>
+                                                <pre><code class="language-javascript">// 创建带光晕效果的粒子材质
+const texture = new THREE.TextureLoader().load('halo.png');
+const material = new THREE.PointsMaterial({
+    size: 2,
+    map: texture,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+});
+
+// 设置粒子颜色随距离变化
+const colors = new Float32Array(count * 3);
+for (let i = 0; i < count; i++) {
+    const distance = Math.sqrt(
+        Math.pow(positions[i * 3], 2) + 
+        Math.pow(positions[i * 3 + 1], 2) + 
+        Math.pow(positions[i * 3 + 2], 2)
+    );
+    const intensity = 1 - Math.min(1, distance / 50);
+    
+    colors[i * 3] = 0.5 + intensity * 0.5; // r
+    colors[i * 3 + 1] = intensity; // g
+    colors[i * 3 + 2] = intensity * 1.5; // b
+}</code></pre>
+                                            </div>
+                                            <div class="discussion-tags">
+                                                <span class="discussion-tag">分享</span>
+                                                <span class="discussion-tag">粒子效果</span>
+                                                <span class="discussion-tag">光晕</span>
+                                            </div>
+                                            <div class="discussion-actions">
+                                                <button class="btn btn-sm btn-link">
+                                                    <i class="fas fa-reply"></i> 回复 (0)
+                                                </button>
+                                                <button class="btn btn-sm btn-link">
+                                                    <i class="fas fa-bookmark"></i> 收藏
+                                                </button>
+                                                <button class="btn btn-sm btn-link">
+                                                    <i class="fas fa-share"></i> 分享
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="discussion-pagination">
+                                    <nav>
+                                        <ul class="pagination">
+                                            <li class="page-item disabled">
+                                                <a class="page-link" href="#" tabindex="-1"><i class="fas fa-chevron-left"></i></a>
+                                            </li>
+                                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                            <li class="page-item">
+                                                <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/7.18.1/video.min.js"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Prism.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-javascript.min.js"></script>
+    <!-- Plyr 视频播放器 -->
+    <script src="https://cdn.plyr.io/3.7.2/plyr.js"></script>
+    <!-- 添加html2canvas和jsPDF库用于导出功能 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- 自定义JS -->
+    
+    <!-- 视频播放器JavaScript初始化 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化AOS动画库
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 初始化视频播放器
+            const player = videojs('video-player', {
+                controls: true,
+                autoplay: false,
+                preload: 'auto',
+                fluid: true,
+                playbackRates: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
+                controlBar: {
+                    children: [
+                        'playToggle',
+                        'volumePanel',
+                        'currentTimeDisplay',
+                        'timeDivider',
+                        'durationDisplay',
+                        'progressControl',
+                        'playbackRateMenuButton',
+                        'qualitySelector',
+                        'fullscreenToggle'
+                    ]
+                }
+            });
+            
+            // 记住上次播放位置
+            const videoId = 'threejs-course-ch3-3';
+            const lastPlayTime = localStorage.getItem(`video-${videoId}-time`);
+            
+            if (lastPlayTime) {
+                player.currentTime(parseFloat(lastPlayTime));
+            }
+            
+            // 定期保存播放位置
+            player.on('timeupdate', function() {
+                localStorage.setItem(`video-${videoId}-time`, player.currentTime());
+            });
+            
+            // 点击时间戳笔记跳转到对应位置
+            document.querySelectorAll('.timestamp-note').forEach(note => {
+                note.addEventListener('click', function() {
+                    const timeInSeconds = parseInt(this.dataset.time);
+                    player.currentTime(timeInSeconds);
+                    player.play();
+                });
+            });
+            
+            // 笔记编辑器模式切换
+            document.querySelectorAll('.mode-toggle').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const mode = this.dataset.mode;
+                    
+                    // 更新按钮状态
+                    document.querySelectorAll('.mode-toggle').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 更新编辑器显示
+                    document.querySelectorAll('.mode-content').forEach(c => c.classList.remove('active'));
+                    document.getElementById(`${mode}-editor`).classList.add('active');
+                    
+                    // 如果切换到绘图模式，初始化画布
+                    if (mode === 'draw') {
+                        initDrawCanvas();
+                    }
+                });
+            });
+            
+            // 绘图功能初始化
+            function initDrawCanvas() {
+                const canvas = document.getElementById('drawing-canvas');
+                const ctx = canvas.getContext('2d');
+                const container = document.querySelector('.draw-container');
+                
+                // 设置画布大小
+                function resizeCanvas() {
+                    canvas.width = container.clientWidth;
+                    canvas.height = container.clientHeight;
+                }
+                
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+                
+                // 初始化绘图状态
+                let isDrawing = false;
+                let lastX = 0;
+                let lastY = 0;
+                let tool = 'pen';
+                let lineWidth = 3;
+                let color = '#4facfe';
+                let startX, startY;
+                
+                // 绘图历史
+                let history = [];
+                let historyIndex = -1;
+                
+                // 保存当前状态
+                function saveState() {
+                    // 限制历史记录大小
+                    if (historyIndex < history.length - 1) {
+                        history = history.slice(0, historyIndex + 1);
+                    }
+                    
+                    historyIndex++;
+                    history.push(canvas.toDataURL());
+                    
+                    // 限制历史记录数量
+                    if (history.length > 20) {
+                        history.shift();
+                        historyIndex--;
+                    }
+                }
+                
+                // 工具选择
+                document.querySelectorAll('.draw-tool').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        document.querySelectorAll('.draw-tool').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        tool = this.dataset.tool;
+                    });
+                });
+                
+                // 颜色选择
+                document.getElementById('draw-color').addEventListener('change', function() {
+                    color = this.value;
+                });
+                
+                // 线宽选择
+                document.getElementById('line-width').addEventListener('change', function() {
+                    lineWidth = parseInt(this.value);
+                });
+                
+                // 绘图动作
+                document.querySelectorAll('.draw-action').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const action = this.dataset.action;
+                        
+                        if (action === 'undo' && historyIndex > 0) {
+                            historyIndex--;
+                            restoreState();
+                        } else if (action === 'redo' && historyIndex < history.length - 1) {
+                            historyIndex++;
+                            restoreState();
+                        } else if (action === 'clear') {
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            saveState();
+                        }
+                    });
+                });
+                
+                // 恢复状态
+                function restoreState() {
+                    const img = new Image();
+                    img.src = history[historyIndex];
+                    img.onload = function() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0);
+                    };
+                }
+                
+                // 初始保存空白状态
+                saveState();
+                
+                // 鼠标事件
+                canvas.addEventListener('mousedown', startDrawing);
+                canvas.addEventListener('mousemove', draw);
+                canvas.addEventListener('mouseup', stopDrawing);
+                canvas.addEventListener('mouseout', stopDrawing);
+                
+                function startDrawing(e) {
+                    isDrawing = true;
+                    [lastX, lastY] = [e.offsetX, e.offsetY];
+                    [startX, startY] = [e.offsetX, e.offsetY];
+                    
+                    // 设置绘图样式
+                    ctx.lineJoin = 'round';
+                    ctx.lineCap = 'round';
+                    ctx.strokeStyle = tool === 'eraser' ? '#ffffff' : color;
+                    ctx.lineWidth = lineWidth;
+                }
+                
+                function draw(e) {
+                    if (!isDrawing) return;
+                    
+                    const x = e.offsetX;
+                    const y = e.offsetY;
+                    
+                    if (tool === 'pen' || tool === 'eraser') {
+                        ctx.beginPath();
+                        ctx.moveTo(lastX, lastY);
+                        ctx.lineTo(x, y);
+                        ctx.stroke();
+                        [lastX, lastY] = [x, y];
+                    }
+                }
+                
+                function stopDrawing() {
+                    if (!isDrawing) return;
+                    
+                    if (tool === 'line') {
+                        ctx.beginPath();
+                        ctx.moveTo(startX, startY);
+                        ctx.lineTo(lastX, lastY);
+                        ctx.stroke();
+                    } else if (tool === 'rect') {
+                        ctx.beginPath();
+                        ctx.rect(startX, startY, lastX - startX, lastY - startY);
+                        ctx.stroke();
+                    } else if (tool === 'circle') {
+                        ctx.beginPath();
+                        const radius = Math.sqrt(Math.pow(lastX - startX, 2) + Math.pow(lastY - startY, 2));
+                        ctx.arc(startX, startY, radius, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+                    
+                    isDrawing = false;
+                    saveState();
+                }
+            }
+            
+            // 讨论区提问表单显示/隐藏
+            document.getElementById('addQuestionBtn').addEventListener('click', function() {
+                document.querySelector('.question-form').style.display = 'block';
+                document.getElementById('questionTitle').focus();
+            });
+            
+            document.getElementById('cancelQuestionBtn').addEventListener('click', function() {
+                document.querySelector('.question-form').style.display = 'none';
+            });
+            
+            // 提问表单提交
+            document.getElementById('newQuestionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // TODO: 处理提问逻辑
+                document.querySelector('.question-form').style.display = 'none';
+                alert('问题已提交！'); // 实际应用中替换为无干扰通知
+            });
+            
+            // 导出功能 - PDF和图片
+            document.getElementById('exportAsPDF').addEventListener('click', function() {
+                const { jsPDF } = window.jspdf;
+                const editor = document.getElementById('text-editor');
+                const content = editor.querySelector('.editor-content');
+                
+                // 创建新的PDF实例，指定支持中文的字体
+                const pdf = new jsPDF({
+                    orientation: 'p',
+                    unit: 'mm',
+                    format: 'a4',
+                    putOnlyUsedFonts: true
+                });
+                
+                // 导出时先转为图片，避免中文乱码问题
+                html2canvas(content, {
+                    scale: 2, // 提高分辨率
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#151c28' // 设置背景颜色与编辑器背景一致
+                }).then(canvas => {
+                    // 获取画布数据
+                    const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                    
+                    // 计算适当的宽度以适应A4页面
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+                    
+                    // 添加标题
+                    pdf.setFontSize(16);
+                    pdf.setTextColor(0, 0, 0);
+                    pdf.text('前端三维动画进阶技术 - 课程笔记', 20, 20);
+                    
+                    // 添加图片内容
+                    pdf.addImage(imgData, 'JPEG', 10, 30, pdfWidth - 20, pdfHeight * 0.8);
+                    
+                    // 添加时间戳笔记
+                    const timestampNotes = editor.querySelector('.timestamp-notes');
+                    if (timestampNotes) {
+                        html2canvas(timestampNotes, {
+                            scale: 2,
+                            useCORS: true,
+                            backgroundColor: '#151c28'
+                        }).then(tsCanvas => {
+                            const tsImgData = tsCanvas.toDataURL('image/jpeg', 1.0);
+                            const tsWidth = pdfWidth - 20;
+                            const tsHeight = (tsCanvas.height * tsWidth) / tsCanvas.width;
+                            
+                            // 在内容下方添加时间戳笔记
+                            pdf.addImage(tsImgData, 'JPEG', 10, 30 + pdfHeight * 0.8 + 10, tsWidth, tsHeight);
+                            
+                            // 保存PDF
+                            pdf.save('课程笔记.pdf');
+                            
+                            // 显示成功消息
+                            showNotification('笔记已成功导出为PDF！');
+                        });
+                    } else {
+                        // 无时间戳笔记，直接保存
+                        pdf.save('课程笔记.pdf');
+                        showNotification('笔记已成功导出为PDF！');
+                    }
+                });
+            });
+            
+            document.getElementById('exportAsImage').addEventListener('click', function() {
+                const editor = document.getElementById('text-editor');
+                
+                // 使用html2canvas将编辑器内容转换为图片，提高配置以避免乱码
+                html2canvas(editor, {
+                    scale: 2, // 提高分辨率，减少模糊和乱码
+                    useCORS: true, // 允许加载跨域资源
+                    allowTaint: true, // 允许绘制污染的画布
+                    backgroundColor: '#151c28', // 设置背景颜色与编辑器背景一致
+                    logging: false, // 关闭日志
+                    letterRendering: true, // 逐字渲染，提高文本清晰度
+                    onclone: function(documentClone) {
+                        // 克隆文档时的处理，确保所有样式都被正确应用
+                        const content = documentClone.querySelector('.editor-content');
+                        if (content) {
+                            content.style.color = 'white'; // 确保文本颜色正确
+                            // 确保代码块样式正确
+                            const codeBlocks = content.querySelectorAll('pre code');
+                            codeBlocks.forEach(block => {
+                                block.style.fontFamily = "'Courier New', monospace";
+                                block.style.whiteSpace = 'pre-wrap';
+                            });
+                        }
+                    }
+                }).then(canvas => {
+                    // 创建下载链接
+                    const link = document.createElement('a');
+                    link.download = '课程笔记.png';
+                    // 使用toBlob获取更高质量的图像
+                    canvas.toBlob(function(blob) {
+                        const url = URL.createObjectURL(blob);
+                        link.href = url;
+                        link.click();
+                        
+                        // 释放URL对象
+                        setTimeout(() => URL.revokeObjectURL(url), 100);
+                        
+                        // 显示成功消息
+                        showNotification('笔记已成功导出为图片！');
+                    }, 'image/png', 1.0);
+                });
+            });
+            
+            // 保存笔记功能
+            document.getElementById('saveNotesBtn').addEventListener('click', function() {
+                const editor = document.getElementById('text-editor');
+                const content = editor.querySelector('.editor-content').innerHTML;
+                
+                // 在实际应用中，这里应该发送到服务器保存
+                // 这里我们只是模拟保存到本地存储
+                localStorage.setItem('savedNotes', content);
+                
+                // 显示成功消息
+                showNotification('笔记已保存！');
+            });
+            
+            // 简单的通知功能
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                // 设置样式
+                notification.style.position = 'fixed';
+                notification.style.bottom = '20px';
+                notification.style.right = '20px';
+                notification.style.backgroundColor = 'var(--primary-color)';
+                notification.style.color = 'white';
+                notification.style.padding = '10px 20px';
+                notification.style.borderRadius = '4px';
+                notification.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.2)';
+                notification.style.zIndex = '1000';
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(20px)';
+                notification.style.transition = 'opacity 0.3s, transform 0.3s';
+                
+                // 显示通知
+                setTimeout(() => {
+                    notification.style.opacity = '1';
+                    notification.style.transform = 'translateY(0)';
+                }, 10);
+                
+                // 自动关闭通知
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateY(20px)';
+                    
+                    // 移除元素
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // 加载保存的笔记
+            const savedNotes = localStorage.getItem('savedNotes');
+            if (savedNotes) {
+                document.querySelector('.editor-content').innerHTML = savedNotes;
+            }
+        });
+    </script>
+    
+    <!-- 页脚 -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-4 footer-title">关于我们</h5>
+                    <p class="mb-4">提供优质的在线教育资源，助力每个人实现学习梦想。我们致力于打造一个全面的在线学习平台，为学习者提供专业、高效的学习体验。</p>
+                    <div class="footer-social">
+                        <a href="#" class="text-light me-3" title="微信"><i class="fab fa-weixin fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="微博"><i class="fab fa-weibo fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="QQ"><i class="fab fa-qq fa-lg"></i></a>
+                        <a href="#" class="text-light" title="抖音"><i class="fab fa-tiktok fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4 footer-title">快速链接</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./courses.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>全部课程</a></li>
+                        <li><a href="./learning-path.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习路径</a></li>
+                        <li><a href="./community.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习社区</a></li>
+                        <li><a href="./achievement.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>成就中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">帮助支持</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./help-center.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>帮助中心</a></li>
+                        <li><a href="./faq.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                        <li><a href="./contact.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>联系我们</a></li>
+                        <li><a href="./feedback.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">联系方式</h5>
+                    <ul class="list-unstyled footer-contact">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>地址：浙江省杭州市西湖区留和路288号</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2"></i>邮箱：contact@example.com</li>
+                        <li class="mb-3"><i class="fas fa-phone me-2"></i>电话：400-123-4567</li>
+                        <li><i class="far fa-clock me-2"></i>工作时间：周一至周五 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 footer-divider">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-md-0">© 2025 浙江工业大学编程教学平台. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0 footer-policy">
+                        <li class="list-inline-item"><a href="#" class="text-light">隐私政策</a></li>
+                        <li class="list-inline-item mx-3">|</li>
+                        <li class="list-inline-item"><a href="#" class="text-light">服务条款</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 导航栏交互脚本 -->
+    <script src="../assets/js/navbar.js"></script>
+</body>
+</html> 

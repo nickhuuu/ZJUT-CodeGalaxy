@@ -1,0 +1,478 @@
+:root {
+    --primary-color: #00f2fe;
+    --secondary-color: #4facfe;
+    --dark-bg: #1a1a1a;
+    --light-bg: #2d2d2d;
+    --text-color: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(0, 242, 254, 0.2);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --success-color: #00ff9d;
+    --danger-color: #ff4d4d;
+}
+
+/* 购物车图标样式 */
+.cart-icon-wrapper {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+    cursor: move;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.cart-icon-wrapper:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.5);
+}
+
+.cart-icon {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 24px;
+    height: 24px;
+    background: var(--dark-bg);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* 拖拽状态 */
+.cart-icon-wrapper.dragging {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+
+.cart-icon-wrapper.drag-over {
+    transform: scale(1.2);
+    box-shadow: 0 0 40px rgba(0, 242, 254, 0.7);
+}
+
+/* 购物车面板样式 */
+.cart-panel {
+    position: fixed;
+    bottom: 100px;
+    left: 30px;
+    width: 350px;
+    max-height: 500px;
+    background: var(--dark-bg);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    transform: translateY(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-panel.show {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-title {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-title i {
+    color: var(--primary-color);
+}
+
+.cart-close {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.cart-close:hover {
+    color: var(--primary-color);
+    transform: rotate(90deg);
+}
+
+.cart-items-container {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding-right: 5px;
+}
+
+.cart-items-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.cart-items-container::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+.cart-items-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+.cart-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 30px 0;
+}
+
+.cart-empty i {
+    font-size: 2.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--glass-bg);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.cart-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(5px);
+}
+
+.cart-item-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-title {
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cart-item-price {
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.cart-item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.btn-quantity {
+    border: none;
+    background: none;
+    color: var(--text-color);
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-quantity:hover {
+    background: rgba(0, 242, 254, 0.2);
+    color: var(--primary-color);
+}
+
+.quantity-value {
+    width: 25px;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.btn-remove {
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.btn-remove:hover {
+    background: rgba(255, 77, 77, 0.2);
+    color: var(--danger-color);
+}
+
+.cart-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.total-label {
+    color: var(--text-secondary);
+}
+
+.total-value {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-checkout {
+    flex: 1;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.btn-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+}
+
+.btn-clear {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-clear:hover {
+    background: rgba(255, 77, 77, 0.2);
+    color: var(--danger-color);
+}
+
+/* 课程卡片购物车按钮 */
+.course-card .card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-add-to-cart {
+    background: rgba(0, 242, 254, 0.15);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-add-to-cart:hover {
+    background: rgba(0, 242, 254, 0.25);
+    transform: translateY(-2px);
+}
+
+/* 拖拽相关样式 */
+.course-card {
+    cursor: grab;
+}
+
+.course-card.dragging {
+    opacity: 0.6;
+    cursor: grabbing;
+}
+
+/* 拖拽时的视觉反馈 */
+.drag-feedback {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    background: rgba(26, 26, 26, 0.8);
+    border-radius: 10px;
+    padding: 5px 10px;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    font-size: 0.8rem;
+    max-width: 200px;
+    text-align: center;
+}
+
+/* 动画效果 */
+@keyframes flyToCart {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.1) translate(var(--end-x), var(--end-y));
+        opacity: 0;
+    }
+}
+
+.flying-item {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    animation: flyToCart 0.6s ease-in-out forwards;
+}
+
+/* 购物车通知 */
+.cart-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 300px;
+}
+
+.cart-notification i {
+    color: #00f2fe;
+    font-size: 18px;
+}
+
+.cart-notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* 确保动画重新触发 */
+.cart-notification.show {
+    animation: notification-fade-in 0.3s ease forwards;
+}
+
+@keyframes notification-fade-in {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 响应式样式 */
+@media (max-width: 768px) {
+    .cart-panel {
+        width: 280px;
+        max-height: 400px;
+    }
+    
+    .cart-icon-wrapper {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        left: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cart-panel {
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+    }
+    
+    .cart-icon-wrapper {
+        width: 45px;
+        height: 45px;
+    }
+} 

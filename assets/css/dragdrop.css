@@ -1,0 +1,78 @@
+/* 拖放功能样式 */
+.draggable {
+    cursor: grab;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.draggable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.draggable.dragging {
+    cursor: grabbing;
+    opacity: 0.8;
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.drop-zone {
+    min-height: 150px;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    background-color: rgba(var(--bs-light-rgb), 0.5);
+    transition: all 0.3s;
+}
+
+.drop-zone.drag-over {
+    border-color: var(--primary-color);
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    transform: scale(1.01);
+}
+
+.favorite-item {
+    position: relative;
+    animation: fadeInUp 0.5s;
+}
+
+.favorite-item .btn-danger {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.2s ease-in-out;
+}
+
+.favorite-item:hover .btn-danger {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.favorite-item .btn-danger:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.progress-item {
+    background-color: var(--background-color);
+    transition: all 0.3s;
+}
+
+.progress-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    transition: width 0.3s ease-in-out;
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

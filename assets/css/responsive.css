@@ -1,0 +1,187 @@
+/* 响应式布局样式 */
+
+/* 大屏幕设备 (大于等于1200px) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+
+    .carousel-item img {
+        height: 500px;
+    }
+}
+
+/* 中等屏幕设备 (992px-1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .container {
+        max-width: 960px;
+    }
+
+    .carousel-item img {
+        height: 400px;
+    }
+
+    .card-img-top {
+        height: 180px;
+    }
+}
+
+/* 平板设备 (768px-991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .container {
+        max-width: 720px;
+    }
+
+    .carousel-item img {
+        height: 350px;
+    }
+
+    .card-img-top {
+        height: 160px;
+    }
+
+    /* 导航栏适配 */
+    .navbar-brand img {
+        height: 35px;
+    }
+
+    /* 课程列表适配 */
+    .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    /* 联系页面适配 */
+    .contact-info {
+        margin-top: 2rem;
+    }
+}
+
+/* 手机设备 (小于768px) */
+@media (max-width: 767px) {
+    .container {
+        max-width: 540px;
+    }
+
+    .carousel-item img {
+        height: 250px;
+    }
+
+    .card-img-top {
+        height: 200px;
+    }
+
+    /* 导航栏适配 */
+    .navbar-brand img {
+        height: 30px;
+    }
+
+    .navbar .btn {
+        margin: 0.5rem 0;
+    }
+
+    /* 课程列表适配 */
+    .col-md-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* 课程详情页适配 */
+    .course-info {
+        flex-direction: column;
+    }
+
+    .course-sidebar {
+        margin-top: 2rem;
+    }
+
+    /* 评论区适配 */
+    .comment-list .d-flex {
+        flex-direction: column;
+    }
+
+    .comment-list .rounded-circle {
+        margin-bottom: 1rem;
+    }
+
+    /* 联系页面适配 */
+    .contact-form {
+        margin-bottom: 2rem;
+    }
+
+    /* 页脚适配 */
+    footer .col-md-4 {
+        margin-bottom: 2rem;
+    }
+
+    /* 返回顶部按钮适配 */
+    #backToTop {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* 超小屏幕设备 (小于576px) */
+@media (max-width: 575px) {
+    .container {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    .carousel-item img {
+        height: 200px;
+    }
+
+    /* 标题适配 */
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    /* 按钮适配 */
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    /* 表单适配 */
+    .form-control {
+        font-size: 0.9rem;
+    }
+
+    /* 页脚适配 */
+    footer {
+        text-align: center;
+    }
+
+    footer .social-links {
+        justify-content: center;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .navbar,
+    .footer,
+    #backToTop,
+    .btn-primary {
+        display: none !important;
+    }
+
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .container {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    a[href]:after {
+        content: " (" attr(href) ")";
+    }
+}

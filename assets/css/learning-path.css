@@ -1,0 +1,427 @@
+/* 学习路径页面样式 */
+
+/* 基础样式 */
+.learning-path-container {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* 进度控制面板 */
+.progress-panel {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    width: 250px;
+}
+
+.level-badge {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.level-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4a6baf;
+    margin-right: 10px;
+}
+
+.level-text {
+    font-size: 16px;
+    color: #666;
+}
+
+.progress-wrapper {
+    margin-bottom: 15px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    transition: width 0.6s ease;
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+}
+
+/* 关卡地图系统 */
+.level-map-container {
+    margin: 40px auto;
+    width: 95%;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.level-map {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(300px, 1fr);
+    gap: 30px;
+    padding: 20px;
+    width: max-content;
+}
+
+.level-node {
+    position: relative;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.level-node:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.level-node.completed {
+    border: 2px solid gold;
+}
+
+.level-node.in-progress {
+    animation: pulse 2s infinite;
+}
+
+.level-node.locked {
+    filter: grayscale(100%) blur(1px);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.level-number-badge {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    color: white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 24px;
+    box-shadow: 0 0 20px rgba(79, 172, 254, 0.6);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    z-index: 1;
+    animation: glow 2s infinite;
+}
+
+.level-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.level-description {
+    width: 100%;
+    min-height: 150px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    border-left: 4px solid #4facfe;
+}
+
+.level-status {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 成就徽章系统 */
+.achievement-wall {
+    background: white;
+    padding: 30px;
+    margin: 40px auto;
+    border-radius: 10px;
+    width: 95%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4a6baf;
+}
+
+.badge-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.badge-item:hover {
+    transform: translateY(-5px);
+}
+
+.badge-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 2px 10px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+    transform-style: preserve-3d;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+.badge-icon.common {
+    background: linear-gradient(135deg, #c0c0c0 0%, #8e8e8e 100%);
+    border: 4px solid #d4d4d4;
+}
+
+.badge-icon.rare {
+    background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+    border: 4px solid #ffe44d;
+    animation: metalShine 3s infinite;
+}
+
+.badge-icon.epic {
+    background: linear-gradient(135deg, #ff4e50 0%, #f9d423 100%);
+    border: 4px solid #ffb347;
+}
+
+.badge-icon::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 60%);
+    transform: rotate(45deg);
+    pointer-events: none;
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(-15%); }
+    100% { transform: rotate(45deg) translateY(0); }
+}
+
+@keyframes metalShine {
+    0% { filter: brightness(100%); }
+    50% { filter: brightness(120%); }
+    100% { filter: brightness(100%); }
+}
+
+.badge-icon:hover {
+    transform: rotateY(15deg) rotateX(-15deg) scale(1.05);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.25),
+        inset 0 3px 15px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.badge-icon.locked {
+    background: linear-gradient(135deg, #808080 0%, #3f3f3f 100%) !important;
+    border: 4px solid #666 !important;
+    filter: grayscale(100%);
+    opacity: 0.7;
+}
+
+.badge-icon.in-progress {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.badge-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a6baf;
+    text-align: center;
+    margin-top: 8px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: color 0.3s ease;
+}
+
+.badge-item:hover .badge-name {
+    color: #2c4f9c;
+}
+
+.badge-item:active {
+    transform: scale(0.95);
+}
+
+/* 徽章详情弹窗 */
+.badge-detail-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 90%;
+    width: 400px;
+}
+
+.badge-detail-modal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.badge-detail-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 1090;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.badge-detail-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.badge-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+    transform: translateY(-100%);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateY(100%); }
+    100% { transform: translateY(-100%); }
+}
+
+.badge-icon:hover {
+    transform: translateY(-5px) rotateY(10deg);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.badge-icon.locked {
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10L10 50l40 40 40-40z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10L10 50l40 40 40-40z" fill="black"/></svg>');
+    background: #ccc;
+}
+
+.badge-icon.unlocked {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.badge-icon.rare {
+    animation: shine 2s infinite;
+}
+
+.badge-name {
+    font-size: 14px;
+    text-align: center;
+}
+
+/* 动画 */
+@keyframes pulse {
+    0% {
+        opacity: 0.9;
+        box-shadow: 0 0 0 0 rgba(74, 107, 175, 0.4);
+    }
+    70% {
+        opacity: 1;
+        box-shadow: 0 0 0 10px rgba(74, 107, 175, 0);
+    }
+    100% {
+        opacity: 0.9;
+        box-shadow: 0 0 0 0 rgba(74, 107, 175, 0);
+    }
+}
+
+@keyframes shine {
+    0% {
+        box-shadow: 0 0 10px 0 rgba(255, 215, 0, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 20px 10px rgba(255, 215, 0, 0.9);
+    }
+    100% {
+        box-shadow: 0 0 10px 0 rgba(255, 215, 0, 0.7);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .progress-panel {
+        position: static;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .level-map {
+        grid-auto-columns: minmax(250px, 1fr);
+    }
+    
+    .badge-container {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+}

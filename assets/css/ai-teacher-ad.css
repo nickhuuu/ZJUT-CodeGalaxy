@@ -1,0 +1,92 @@
+.ai-teacher-ad {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1050;
+    max-width: 300px;
+    animation-duration: 0.5s;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.ai-teacher-ad:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.ai-teacher-ad.animate__fadeOut {
+    animation-duration: 0.3s;
+}
+
+.ad-content {
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+}
+
+.ai-teacher-ad img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.ai-teacher-ad h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.ai-teacher-ad p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.ai-teacher-ad .btn-close {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: white;
+    opacity: 0.8;
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-teacher-ad .btn-close:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.ai-teacher-ad .robot-icon {
+    display: inline-block;
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 576px) {
+    .ai-teacher-ad {
+        max-width: 250px;
+        right: 10px;
+        bottom: 10px;
+    }
+}

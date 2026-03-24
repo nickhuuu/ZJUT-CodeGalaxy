@@ -1,0 +1,230 @@
+:root {
+    --primary-neon: #00ffff;
+    --secondary-neon: #ff00ff;
+    --dark-bg: #0a0a0a;
+    --dark-card: #1a1a1a;
+    --text-light: #ffffff;
+    --text-gray: #888888;
+}
+
+.dark-theme {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+}
+
+/* 英雄区样式 */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark-bg);
+}
+
+#heroCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.profile-info {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    background: rgba(26, 26, 26, 0.8);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 2rem;
+    position: relative;
+}
+
+.avatar-3d {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--dark-card);
+    box-shadow: 0 0 20px var(--primary-neon);
+}
+
+.glitch-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--text-light);
+    text-shadow: 0 0 10px var(--primary-neon);
+    margin-bottom: 1rem;
+}
+
+.title-animation {
+    font-size: 1.5rem;
+    color: var(--primary-neon);
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    margin-top: 2rem;
+}
+
+.social-link {
+    color: var(--text-light);
+    font-size: 1.5rem;
+    margin: 0 1rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--primary-neon);
+    transform: scale(1.2);
+}
+
+/* 技能区样式 */
+.skills-section {
+    padding: 6rem 0;
+    background: var(--dark-bg);
+}
+
+.section-title {
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 4rem;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px var(--secondary-neon);
+}
+
+.skill-tree-3d {
+    height: 850px;
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+/* 项目展示区样式 */
+.projects-section {
+    padding: 6rem 0;
+    background: var(--dark-bg);
+}
+
+.project-wall {
+    height: 600px;
+    position: relative;
+    margin: 3rem 0;
+}
+
+/* 教学经历样式 */
+.experience-section {
+    padding: 6rem 0;
+    background: var(--dark-bg);
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline-item {
+    margin-bottom: 3rem;
+    position: relative;
+    padding: 2rem;
+    background: var(--dark-card);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timeline-content h3 {
+    color: var(--primary-neon);
+    margin-bottom: 1rem;
+}
+
+.timeline-content .date {
+    color: var(--text-gray);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+/* 联系部分样式 */
+.contact-section {
+    padding: 6rem 0;
+    background: var(--dark-bg);
+}
+
+.contact-form .form-control {
+    background: var(--dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    padding: 1rem;
+}
+
+.contact-form .form-control:focus {
+    box-shadow: 0 0 10px var(--primary-neon);
+    border-color: var(--primary-neon);
+}
+
+.contact-info {
+    padding: 2rem;
+    background: var(--dark-card);
+    border-radius: 15px;
+    height: 100%;
+}
+
+.info-item {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.info-item i {
+    color: var(--primary-neon);
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+    .glitch-text {
+        font-size: 2rem;
+    }
+
+    .title-animation {
+        font-size: 1.2rem;
+    }
+
+    .skill-tree-3d,
+    .project-wall {
+        height: 400px;
+    }
+
+    .timeline-item {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-info {
+        padding: 1rem;
+    }
+
+    .avatar-container {
+        width: 150px;
+        height: 150px;
+    }
+
+    .social-link {
+        font-size: 1.2rem;
+        margin: 0 0.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}

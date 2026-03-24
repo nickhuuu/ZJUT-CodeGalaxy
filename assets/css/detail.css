@@ -1,0 +1,1577 @@
+/* 课程详情页样式 */
+:root {
+    --primary-color: #00f2fe;
+    --secondary-color: #4facfe;
+    --dark-bg: #1a1a1a;
+    --light-bg: #2d2d2d;
+    --success-color: #00ff9d;
+    --info-color: #4facfe;
+    --warning-color: #ff9d00;
+    --danger-color: #ff4d4d;
+    --gradient: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+body {
+    background: var(--dark-bg);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 导航栏样式 */
+.navbar {
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-link {
+    color: #fff !important;
+    position: relative;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* 主内容区 */
+.course-detail-container {
+    padding-top: 80px;
+    min-height: 100vh;
+}
+
+/* 课程标题区 */
+.course-title-section {
+    position: relative;
+    padding: 60px 0 30px;
+    overflow: hidden;
+}
+
+.course-title-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(45, 45, 45, 0.8));
+    z-index: -1;
+}
+
+.course-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.course-subtitle {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+}
+
+.course-tags {
+    margin-bottom: 20px;
+}
+
+.course-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-right: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.tag-level {
+    background: rgba(79, 172, 254, 0.2);
+    color: var(--info-color);
+    border: 1px solid rgba(79, 172, 254, 0.4);
+}
+
+.tag-category {
+    background: rgba(0, 255, 157, 0.2);
+    color: var(--success-color);
+    border: 1px solid rgba(0, 255, 157, 0.4);
+}
+
+.tag-tech {
+    background: rgba(255, 157, 0, 0.2);
+    color: var(--warning-color);
+    border: 1px solid rgba(255, 157, 0, 0.4);
+}
+
+.course-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-item i {
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+
+/* 讲师信息 */
+.instructor-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.instructor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    overflow: hidden;
+    position: relative;
+    margin-right: 20px;
+}
+
+.instructor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.instructor-avatar::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 50%;
+    background: var(--gradient);
+    z-index: -1;
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.instructor-details h4 {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.instructor-details p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0;
+}
+
+/* 主内容和侧边栏布局 */
+.course-content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.course-main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-sidebar {
+    width: 350px;
+    position: sticky;
+    top: 100px;
+}
+
+/* 章节标题样式 */
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #fff;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: var(--gradient);
+}
+
+/* 课程预览区 */
+.course-preview-section {
+    margin-bottom: 40px;
+}
+
+.video-container {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.video-container .video-js {
+    width: 100%;
+}
+
+.video-poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-button {
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 242, 254, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.play-button i {
+    color: #fff;
+    font-size: 2rem;
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    background: rgba(0, 242, 254, 0.4);
+}
+
+/* 代码预览区 */
+.code-preview {
+    background: var(--light-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.code-header-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.code-tab {
+    padding: 5px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.code-tab.active {
+    background: rgba(79, 172, 254, 0.2);
+    color: var(--primary-color);
+}
+
+.code-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.code-action-btn {
+    padding: 5px 15px;
+    border-radius: 5px;
+    background: var(--primary-color);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.code-action-btn:hover {
+    background: var(--secondary-color);
+}
+
+.code-editor {
+    position: relative;
+    height: 400px;
+    overflow: auto;
+}
+
+pre {
+    margin: 0;
+}
+
+code {
+    font-family: 'Source Code Pro', monospace;
+}
+
+.code-block {
+    display: none;
+    padding: 20px;
+    height: 100%;
+    overflow: auto;
+}
+
+.code-block.active {
+    display: block;
+}
+
+/* 课程选项卡 */
+.course-tabs {
+    margin-bottom: 40px;
+}
+
+.tab-headers {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-header {
+    padding: 10px 20px;
+    cursor: pointer;
+    position: relative;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.tab-header.active {
+    color: #fff;
+}
+
+.tab-header.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 课程大纲样式 */
+.course-chapters {
+    margin-bottom: 30px;
+}
+
+.chapter-item {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.chapter-header {
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.chapter-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.chapter-header .toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.chapter-header.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.chapter-lessons {
+    display: none;
+    padding: 0 20px;
+}
+
+.chapter-item.active .chapter-lessons {
+    display: block;
+}
+
+.lesson-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.lesson-item:last-child {
+    border-bottom: none;
+}
+
+.lesson-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.lesson-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lesson-icon {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.lesson-title {
+    font-size: 0.95rem;
+}
+
+.lesson-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.lesson-duration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lesson-duration i {
+    font-size: 0.8rem;
+}
+
+.lesson-lock {
+    color: var(--warning-color);
+}
+
+/* 课程介绍样式 */
+.course-intro {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.course-intro h3 {
+    margin: 25px 0 15px;
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.course-intro h3:first-child {
+    margin-top: 0;
+}
+
+.course-intro p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.course-intro ul {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.course-intro li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 5px;
+}
+
+.course-features {
+    margin-top: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: var(--primary-color);
+}
+
+.feature-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.feature-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 学习路径样式 */
+.skill-tree-container {
+    margin-bottom: 40px;
+}
+
+.skill-tree {
+    width: 100%;
+    height: 400px;
+    margin: 20px 0 40px;
+}
+
+.learning-path {
+    margin-top: 30px;
+}
+
+.path-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.path-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 10px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -30px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gradient);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+
+.timeline-content {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timeline-content h4 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+}
+
+.timeline-content p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.timeline-content ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.timeline-content li {
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 学员评价区 */
+.student-reviews {
+    margin-bottom: 40px;
+}
+
+.review-summary {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.overall-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.rating-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.rating-stars {
+    color: #ffd700;
+    font-size: 1.2rem;
+}
+
+.rating-count {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.rating-breakdown {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rating-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rating-label {
+    width: 40px;
+    text-align: right;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.rating-percent {
+    width: 40px;
+    text-align: left;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.progress {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--gradient);
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.reviewer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reviewer-details h5 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.reviewer-details p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffd700;
+}
+
+.review-rating span {
+    color: #fff;
+    margin-left: 5px;
+}
+
+.review-content p {
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.review-date {
+    text-align: right;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 10px;
+}
+
+/* 购买卡片样式 */
+.purchase-card {
+    background: rgba(26, 26, 26, 0.9);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+.purchase-card:hover {
+    transform: translateY(-5px) rotateX(5deg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+}
+
+.course-price {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.original-price {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: line-through;
+    margin-bottom: 5px;
+}
+
+.original-price span {
+    font-weight: 600;
+}
+
+.discount-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.discount-price span {
+    color: var(--primary-color);
+}
+
+.discount-label {
+    display: inline-block;
+    padding: 5px 10px;
+    background: rgba(0, 255, 157, 0.2);
+    color: var(--success-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.countdown-timer {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+}
+
+.countdown-display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 60px;
+}
+
+.countdown-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.countdown-unit {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.purchase-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.btn-buy-now {
+    background: var(--gradient);
+    color: #000;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.btn-buy-now::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: all 0.5s ease;
+}
+
+.btn-buy-now:hover::before {
+    left: 100%;
+}
+
+.btn-add-cart {
+    background: transparent;
+    color: #fff;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.btn-add-cart:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+.purchase-features {
+    margin-bottom: 25px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.feature-item:last-child {
+    margin-bottom: 0;
+}
+
+.feature-item i {
+    color: var(--success-color);
+    font-size: 1.1rem;
+    margin-top: 3px;
+}
+
+/* 响应式调整 */
+@media (max-width: 1199px) {
+    .course-content-wrapper {
+        flex-direction: column;
+    }
+    
+    .course-sidebar {
+        width: 100%;
+        position: static;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 767px) {
+    .course-title {
+        font-size: 2.2rem;
+    }
+    
+    .course-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .course-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .tab-headers {
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 5px;
+    }
+    
+    .tab-header {
+        padding: 10px 15px;
+        font-size: 1rem;
+    }
+    
+    .instructor-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .instructor-avatar {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
+
+/* 三维粒子效果背景 */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Three.js 3D模型展示区 */
+.threejs-showcase {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+#threejs-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* 互动演示区 */
+.interactive-demo {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demo-title {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.demo-description {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+}
+
+.demo-container {
+    min-height: 400px;
+}
+
+/* CSS 3D演示样式 */
+#css3d-demo {
+    perspective: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.css3d-cube {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    transition: transform 0.3s ease;
+}
+
+.cube-face {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #000;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backface-visibility: visible;
+}
+
+.face-0 {
+    transform: translateZ(100px);
+    background: rgba(0, 242, 254, 0.7);
+}
+
+.face-1 {
+    transform: rotateY(180deg) translateZ(100px);
+    background: rgba(79, 172, 254, 0.7);
+}
+
+.face-2 {
+    transform: rotateX(90deg) translateZ(100px);
+    background: rgba(0, 255, 157, 0.7);
+}
+
+.face-3 {
+    transform: rotateX(-90deg) translateZ(100px);
+    background: rgba(255, 157, 0, 0.7);
+}
+
+.face-4 {
+    transform: rotateY(-90deg) translateZ(100px);
+    background: rgba(255, 77, 77, 0.7);
+}
+
+.face-5 {
+    transform: rotateY(90deg) translateZ(100px);
+    background: rgba(190, 75, 219, 0.7);
+}
+
+.css3d-controls {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.control-group label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    outline: none;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+}
+
+/* ECharts 技能树 */
+.skill-tree-container {
+    height: 400px;
+    margin-bottom: 30px;
+}
+
+/* 相关课程区域 */
+.related-courses {
+    margin-top: 30px;
+}
+
+.related-courses h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.related-course-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.related-course-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary-color);
+}
+
+.course-image {
+    width: 80px;
+    height: 60px;
+    border-radius: 5px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.course-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-info h4 {
+    font-size: 0.95rem;
+    margin: 0 0 5px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.course-rating {
+    font-size: 0.8rem;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+.course-rating span {
+    color: #fff;
+    margin-left: 5px;
+}
+
+.course-price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 报名信息 */
+.enrollment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 15px;
+}
+
+.enrollment-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.enrollment-item i {
+    color: var(--primary-color);
+}
+
+/* 课程分享 */
+.course-share {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.share-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.share-icon:hover {
+    background: var(--primary-color);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* 页脚样式 */
+.footer {
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 60px 0 20px;
+    position: relative;
+    margin-top: 50px;
+}
+
+.footer h4 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--gradient);
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--primary-color);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.contact-info {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-info i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+/* 粒子背景 */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* 响应式样式 */
+@media (max-width: 1199px) {
+    .course-title {
+        font-size: 2.5rem;
+    }
+    
+    .course-content-wrapper {
+        flex-direction: column;
+    }
+    
+    .course-sidebar {
+        width: 100%;
+        position: static;
+    }
+    
+    .purchase-card {
+        transform: none !important;
+        transform-style: flat;
+    }
+}
+
+@media (max-width: 991px) {
+    .course-title-section {
+        padding: 40px 0 20px;
+    }
+    
+    .course-title {
+        font-size: 2.2rem;
+    }
+    
+    .course-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .course-stats {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .course-stats .stat-item {
+        width: calc(50% - 15px);
+    }
+    
+    .tab-headers {
+        flex-wrap: wrap;
+    }
+    
+    .review-summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .course-title {
+        font-size: 1.8rem;
+    }
+    
+    .course-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+    
+    .course-stats .stat-item {
+        width: 100%;
+    }
+    
+    .instructor-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .instructor-avatar {
+        margin: 0 auto 15px;
+    }
+    
+    .tab-header {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .code-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .code-header-tabs {
+        width: 100%;
+    }
+    
+    .code-tab {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .skill-tree {
+        height: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .course-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .course-tag {
+        margin: 0;
+        font-size: 0.8rem;
+    }
+    
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .video-container {
+        margin-bottom: 20px;
+    }
+    
+    .play-button {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .play-button i {
+        font-size: 1.5rem;
+    }
+    
+    .countdown-display {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .countdown-item {
+        min-width: 50px;
+    }
+} 

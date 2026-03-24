@@ -1,0 +1,78 @@
+/* AI助手悬浮窗样式 */
+.ai-assistant-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(26, 26, 46, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 242, 254, 0.3);
+    padding: 0;
+    width: 300px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+}
+
+.ai-assistant-widget:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.5);
+}
+
+.ai-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    margin: 15px;
+}
+
+.ai-content {
+    flex: 1;
+    padding: 15px 15px 15px 0;
+}
+
+.ai-content h5 {
+    margin: 0 0 5px 0;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ai-content p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* 按钮样式 */
+.ai-content .btn-primary {
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    border: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    color: #fff;
+    font-weight: 500;
+}
+
+.ai-content .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 242, 254, 0.4);
+}
+
+/* 响应式适配 */
+@media (max-width: 576px) {
+    .ai-assistant-widget {
+        width: calc(100% - 40px);
+        bottom: 20px;
+        right: 20px;
+    }
+} 

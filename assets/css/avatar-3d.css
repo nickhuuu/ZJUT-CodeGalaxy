@@ -1,0 +1,34 @@
+/* 3D头像样式 */
+.avatar-3d {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    perspective: 1000px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.avatar-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+/* 悬停效果 */
+.avatar-3d:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .avatar-3d {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto;
+    }
+}

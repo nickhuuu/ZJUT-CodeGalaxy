@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nick Hu - 资深前端开发工程师</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- 自定义样式 -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+    <link href="../assets/css/ai-assistant.css" rel="stylesheet">
+    <link href="../assets/css/instructor.css" rel="stylesheet">
+    <link href="../assets/css/skill-cards.css" rel="stylesheet">
+    <!-- 导航栏样式 -->
+    <link href="../assets/css/navbar.css" rel="stylesheet">
+    <!-- 3D头像样式 -->
+    <link href="../assets/css/avatar-3d.css" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">课程中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="interactive-demos.html">互动体验</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai-teacher.html">AI助教</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="community.html">Cyber社区</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="personal-center.html">个人中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li> -->
+                </ul>
+                <div class="d-flex align-items-center auth-buttons">
+                    <a href="login.html" class="btn btn-login">登录</a>
+                    <a href="register.html" class="btn btn-register">注册</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <canvas id="heroCanvas"></canvas>
+        <div class="profile-info">
+            <div class="avatar-container">
+                <div class="avatar-3d">
+                    <!-- 3D头像将通过Three.js渲染 -->
+                    <img src="../assets/images/teacher.jpg" alt="头像">
+                </div>
+            </div>
+            <h1 class="glitch-text">Nick Hu</h1>
+            <div class="title-animation">资深前端开发工程师</div>
+            <p class="bio">10年+前端开发经验 | 技术专家 | 开源贡献者</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示区 -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">专业技能</h2>
+            <div class="skill-tree-3d">
+                <!-- 技能卡片将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 教学经历 -->
+    <section class="experience-section">
+        <div class="container">
+            <h2 class="section-title">教学经历</h2>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-content">
+                        <h3>高级前端开发课程讲师</h3>
+                        <p class="date">2020 - 至今</p>
+                        <p>培养500+优秀前端工程师，课程满意度98%</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-content">
+                        <h3>技术专家</h3>
+                        <p class="date">2018 - 2020</p>
+                        <p>主导大型前端项目架构设计，技术团队管理</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系部分 -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <form class="contact-form" id="contactForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="您的姓名" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="电子邮箱" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="留言内容" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">发送消息</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <h3>预约咨询</h3>
+                        <p>如果您对我的课程感兴趣，或者有任何问题，欢迎随时联系我。</p>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>john.doe@example.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+86 123 4567 8900</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+   <footer class="bg-dark text-light py-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-4 footer-title">关于我们</h5>
+                <p class="mb-4">提供优质的在线教育资源，助力每个人实现学习梦想。我们致力于打造一个全面的在线学习平台，为学习者提供专业、高效的学习体验。</p>
+                <div class="footer-social">
+                    <a href="#" class="text-light me-3" title="微信"><i class="fab fa-weixin fa-lg"></i></a>
+                    <a href="#" class="text-light me-3" title="微博"><i class="fab fa-weibo fa-lg"></i></a>
+                    <a href="#" class="text-light me-3" title="QQ"><i class="fab fa-qq fa-lg"></i></a>
+                    <a href="#" class="text-light" title="抖音"><i class="fab fa-tiktok fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5 class="mb-4 footer-title">快速链接</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="./courses.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>全部课程</a></li>
+                    <li><a href="./learning-path.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习路径</a></li>
+                    <li><a href="./community.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习社区</a></li>
+                    <li><a href="./achievement.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>成就中心</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-4 footer-title">帮助支持</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="./help-center.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>帮助中心</a></li>
+                    <li><a href="./faq.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                    <li><a href="./contact.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>联系我们</a></li>
+                    <li><a href="./feedback.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>意见反馈</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="mb-4 footer-title">联系方式</h5>
+                <ul class="list-unstyled footer-contact">
+                    <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>地址：浙江省杭州市西湖区留和路288号</li>
+                    <li class="mb-3"><i class="fas fa-envelope me-2"></i>邮箱：contact@example.com</li>
+                    <li class="mb-3"><i class="fas fa-phone me-2"></i>电话：400-123-4567</li>
+                    <li><i class="far fa-clock me-2"></i>工作时间：周一至周五 9:00-18:00</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4 footer-divider">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-md-0">© 2025 浙江工业大学编程教学平台. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <ul class="list-inline mb-0 footer-policy">
+                    <li class="list-inline-item"><a href="#" class="text-light">隐私政策</a></li>
+                    <li class="list-inline-item mx-3">|</li>
+                    <li class="list-inline-item"><a href="#" class="text-light">服务条款</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+   </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- 自定义脚本 -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/instructor.js"></script>
+    <script src="../assets/js/skill-cards.js"></script>
+    <!-- 导航栏交互脚本 -->
+    <script src="../assets/js/navbar.js"></script>
+    <script src="../assets/js/avatar-3d.js"></script>
+</body>
+</html>

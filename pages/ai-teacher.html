@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能教师 - 浙江工业大学编程教学平台</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Prism.js CSS 用于代码高亮 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- 自定义样式 -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/ai-teacher.css" rel="stylesheet">
+    <!-- 新增导航栏样式 -->
+    <link href="../assets/css/navbar.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 粒子效果背景 -->
+    <div id="particles-js"></div>
+    <!-- 3D动态背景 -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">首页</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">课程中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="interactive-demos.html">互动体验</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="ai-teacher.html">AI助教</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="community.html">Cyber社区</a>
+                        <span class="nav-item-highlight"></span>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="personal-center.html">个人中心</a>
+                        <span class="nav-item-highlight"></span>
+                    </li> -->
+                </ul>
+                <div class="d-flex align-items-center auth-buttons">
+                    <a href="./login.html" class="btn btn-login">登录</a>
+                    <a href="./register.html" class="btn btn-register">注册</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AI教师主容器 -->
+    <div class="ai-teacher-container">
+        <!-- 左侧边栏 - 会话历史记录 -->
+        <div class="chat-sidebar" id="chatSidebar">
+            <div class="sidebar-header">
+                <h5 class="m-0 text-glow">会话历史</h5>
+                <button class="toggle-sidebar-btn d-lg-none">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="new-chat-container">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus-circle me-2"></i>新建会话
+                </button>
+            </div>
+            <div class="chat-history" id="chatHistory">
+                <!-- 历史会话列表，由JS动态生成 -->
+                <div class="chat-item active">
+                    <div>
+                        <div class="chat-item-title">C++基础知识问答</div>
+                        <div class="chat-date">2023-6-15</div>
+                    </div>
+                    <button class="favorite-btn active">
+                        <i class="fas fa-star"></i>
+                    </button>
+                </div>
+                <div class="chat-item">
+                    <div>
+                        <div class="chat-item-title">学习路径规划</div>
+                        <div class="chat-date">2023-6-14</div>
+                    </div>
+                    <button class="favorite-btn">
+                        <i class="far fa-star"></i>
+                    </button>
+                </div>
+                <div class="chat-item">
+                    <div>
+                        <div class="chat-item-title">数据结构与算法</div>
+                        <div class="chat-date">2023-6-13</div>
+                    </div>
+                    <button class="favorite-btn">
+                        <i class="far fa-star"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <button class="sidebar-action" title="设置">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="sidebar-action" title="帮助">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+                <button class="sidebar-action" title="清除所有会话">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 主聊天区域 -->
+        <div class="chat-main">
+            <!-- 聊天区域顶部 -->
+            <div class="chat-header">
+                <div class="chat-title">
+                    <div class="ai-avatar-container">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="ai-status"></div>
+                    </div>
+                    <h4>AI智能助教</h4>
+                </div>
+                <div class="chat-actions">
+                    <button class="chat-action-btn toggle-theme" title="切换主题">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="chat-action-btn toggle-sidebar d-lg-none" title="显示会话列表">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button class="chat-action-btn" title="导出会话">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 聊天消息区域 -->
+            <div class="chat-messages-container" id="chatMessages">
+                <!-- 欢迎消息 -->
+                <div class="welcome-container">
+                    <div class="welcome-header animate__animated animate__fadeIn">
+                        <div class="ai-logo">
+                            <div class="ai-circle"></div>
+                            <div class="ai-core"></div>
+                        </div>
+                        <h1 class="welcome-title">欢迎使用 <span class="text-glow">AI智能教师</span></h1>
+                        <p class="welcome-subtitle">我是您的专属编程学习助手，随时为您解答问题</p>
+                    </div>
+                    
+                    <div class="features-grid animate__animated animate__fadeInUp animate__delay-1s">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-code"></i></div>
+                            <h3>编程问题解答</h3>
+                            <p>从基础语法到复杂算法，提供清晰详细的解答</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-road"></i></div>
+                            <h3>学习路径规划</h3>
+                            <p>根据您的目标和水平，规划个性化学习路径</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-book"></i></div>
+                            <h3>课程推荐</h3>
+                            <p>针对性推荐适合您的课程和学习资源</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-tasks"></i></div>
+                            <h3>项目实践指导</h3>
+                            <p>提供项目开发建议和代码优化指导</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 聊天消息，由JS动态生成 -->
+                <!-- 示例消息：用户 -->
+                <div class="message-row user-message animate__animated animate__fadeInUp">
+                    <div class="message-content">
+                        <div class="message-text">请介绍一下Python的基础语法和特点</div>
+                        <div class="message-time">14:25</div>
+                    </div>
+                    <div class="message-avatar">
+                        <img src="../assets/images/user-avatar.jpg" alt="用户头像">
+                    </div>
+                </div>
+
+                <!-- 示例消息：AI -->
+                <div class="message-row ai-message animate__animated animate__fadeInUp">
+                    <div class="message-avatar">
+                        <div class="ai-message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <p>Python是一种高级编程语言，以其简洁、易读的语法和强大的功能而闻名。以下是Python的基本特点和语法要素：</p>
+                            
+                            <p><strong>Python的主要特点：</strong></p>
+                            <ul>
+                                <li>简洁易读：代码可读性高，使用缩进表示代码块</li>
+                                <li>解释型语言：无需编译，直接运行</li>
+                                <li>动态类型：变量类型在运行时确定</li>
+                                <li>面向对象：支持类和对象</li>
+                                <li>丰富的库：拥有大量第三方库，适用于各种领域</li>
+                            </ul>
+                            
+                            <p><strong>基本语法示例：</strong></p>
+                            <pre><code class="language-python"># 变量和基本数据类型
+name = "Python"  # 字符串
+age = 30         # 整数
+price = 3.14     # 浮点数
+is_active = True # 布尔值
+
+# 条件语句
+if age > 18:
+    print("成年")
+else:
+    print("未成年")
+
+# 循环
+for i in range(5):
+    print(i)  # 打印0到4
+
+# 函数定义
+def greet(name):
+    return f"Hello, {name}!"
+
+# 列表操作
+fruits = ["apple", "banana", "cherry"]
+fruits.append("orange")
+for fruit in fruits:
+    print(fruit)</code></pre>
+                            
+                            <p>如需更深入学习Python，您可以查看我们的 <a href="courses.html?category=python">Python课程系列</a> 或者 <a href="learning-path.html?path=python">Python学习路径</a>。</p>
+                        </div>
+                        <div class="message-time">14:26</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐问题标签 -->
+            <div class="prompt-chips-container">
+                <div class="prompt-chips" id="promptChips">
+                    <div class="prompt-chip" data-prompt="Python和Java有什么区别？">Python和Java有什么区别？</div>
+                    <div class="prompt-chip" data-prompt="如何学习数据结构与算法？">如何学习数据结构与算法？</div>
+                    <div class="prompt-chip" data-prompt="推荐一个适合初学者的Web开发学习路径">Web开发学习路径</div>
+                    <div class="prompt-chip" data-prompt="如何提高编码效率？">如何提高编码效率？</div>
+                    <div class="prompt-chip" data-prompt="推荐几门适合我学习的前端课程">前端课程推荐</div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea class="chat-input" id="messageInput" placeholder="输入您的问题..." rows="1"></textarea>
+                    <button class="send-btn" id="sendBtn" title="发送消息">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-features">
+                    <button class="input-feature-btn" title="上传图片">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="input-feature-btn" title="上传文件">
+                        <i class="fas fa-file-upload"></i>
+                    </button>
+                    <button class="input-feature-btn" title="麦克风">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <div class="input-tip">按Enter发送，Shift+Enter换行</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
+    <!-- 自定义JS -->
+    <script src="../assets/js/ai-teacher.js"></script>
+    <!-- 导航栏交互脚本 -->
+    <script src="../assets/js/navbar.js"></script>
+    
+    <!-- 页脚 -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-4 footer-title">关于我们</h5>
+                    <p class="mb-4">提供优质的在线教育资源，助力每个人实现学习梦想。我们致力于打造一个全面的在线学习平台，为学习者提供专业、高效的学习体验。</p>
+                    <div class="footer-social">
+                        <a href="#" class="text-light me-3" title="微信"><i class="fab fa-weixin fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="微博"><i class="fab fa-weibo fa-lg"></i></a>
+                        <a href="#" class="text-light me-3" title="QQ"><i class="fab fa-qq fa-lg"></i></a>
+                        <a href="#" class="text-light" title="抖音"><i class="fab fa-tiktok fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4 footer-title">快速链接</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./courses.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>全部课程</a></li>
+                        <li><a href="./learning-path.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习路径</a></li>
+                        <li><a href="./community.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>学习社区</a></li>
+                        <li><a href="./achievement.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>成就中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">帮助支持</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./help-center.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>帮助中心</a></li>
+                        <li><a href="./faq.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                        <li><a href="./contact.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>联系我们</a></li>
+                        <li><a href="./feedback.html" class="text-light"><i class="fas fa-chevron-right me-2"></i>意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4 footer-title">联系方式</h5>
+                    <ul class="list-unstyled footer-contact">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i>地址：浙江省杭州市西湖区留和路288号</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2"></i>邮箱：contact@example.com</li>
+                        <li class="mb-3"><i class="fas fa-phone me-2"></i>电话：400-123-4567</li>
+                        <li><i class="far fa-clock me-2"></i>工作时间：周一至周五 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 footer-divider">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-md-0">© 2025 浙江工业大学编程教学平台. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0 footer-policy">
+                        <li class="list-inline-item"><a href="#" class="text-light">隐私政策</a></li>
+                        <li class="list-inline-item mx-3">|</li>
+                        <li class="list-inline-item"><a href="#" class="text-light">服务条款</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html> 
