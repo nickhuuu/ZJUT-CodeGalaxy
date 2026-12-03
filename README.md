@@ -1,3 +1,5 @@
+**在线体验：[https://zjut-code-teaching-platform.vercel.app/](https://zjut-code-teaching-platform.vercel.app/)**
+
 <div align="center">
   <img src="./docs/readme-assets/banner.png" alt="ZJUT Code Teaching Platform — Learn by exploring. Build by doing." width="100%" />
   <h1>ZJUT CodeGalaxy — 交互式编程学习平台</h1>
@@ -19,7 +21,6 @@
     <a href="#architecture">技术架构</a>
   </p>
 </div>
-**在线体验：[https://zjut-code-teaching-platform.vercel.app/](https://zjut-code-teaching-platform.vercel.app/)**
 
 ## Overview
 
