@@ -73,8 +73,8 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/nickhuuu/ZJUT-Code-Teaching-Platform.git
-cd ZJUT-Code-Teaching-Platform
+git clone https://github.com/nickhuuu/ZJUT-CodeGalaxy.git
+cd ZJUT-CodeGalaxy
 
 # 启动静态 HTTP 服务
 python -m http.server 8000
@@ -114,7 +114,7 @@ python -m http.server 8000
 ### 项目结构
 
 ```text
-ZJUT-Code-Teaching-Platform/
+ZJUT-CodeGalaxy/
 ├── index.html                 # 平台首页
 ├── pages/
 │   ├── courses.html           # 课程中心
@@ -145,7 +145,7 @@ ZJUT-Code-Teaching-Platform/
 
 本项目是独立开发的教学平台原型，并非学校官方运营服务。现阶段以客户端体验和交互原型为主：AI 教师使用本地模拟响应，用户认证、社区内容、学习统计及购物流程不代表真实后端服务；演示登录使用浏览器本地存储，请勿输入真实账号密码。部分字体、第三方库、图片和视频引用依赖网络，外部资源不可用时可能影响对应展示或播放功能。交互实验仅建议运行可信的示例代码。
 
-欢迎通过 [Issues](https://github.com/nickhuuu/ZJUT-Code-Teaching-Platform/issues) 提出建议或反馈问题。
+欢迎通过 [Issues](https://github.com/nickhuuu/ZJUT-CodeGalaxy/issues) 提出建议或反馈问题。
 
 ## License
 
